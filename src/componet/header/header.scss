@@ -1,0 +1,129 @@
+#header {
+  width: 1330px;
+  height: 120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .mobile-toggle {
+    display: none;
+    padding: 0.08rem;
+    border-radius: 6px;
+    background-color: #19372d;
+    img {
+      width: 0.2rem;
+    }
+  }
+
+  @media screen and (max-width: 1024px) {
+    width: 100%;
+    height: 0.8rem;
+    padding: 0rem 0.1rem;
+    .mobile-toggle {
+      display: block;
+    }
+  }
+
+  .logo-info {
+    display: flex;
+    align-items: center;
+    img {
+      margin-right: 12px;
+    }
+    font-size: 24px;
+    font-weight: 600;
+    @media screen and (max-width: 1024px) {
+      font-size: 0.2rem;
+    }
+  }
+  .nav-info {
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    @media screen and (max-width: 1024px) {
+      display: none;
+    }
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      span {
+        margin-right: 50px;
+        cursor: pointer;
+        line-height: 40px;
+        &.active {
+          color: #6cffd0;
+        }
+      }
+    }
+    .launch-button {
+      width: 140px;
+      height: 40px;
+      text-align: center;
+      line-height: 40px;
+      color: #101927;
+      background-color: #6cffd0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .action-button {
+      width: 160px;
+      height: 40px;
+      text-align: center;
+      line-height: 40px;
+      color: #101927;
+      background-color: #6cffd0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  }
+
+  .mobile-nav {
+    position: fixed;
+    right: 0px;
+    top: 0px;
+    height: 100vh;
+    width: 80vw;
+    background-color: #0e1e18;
+    z-index: 1000;
+    @keyframes nav-fade-in {
+      0% {
+        right: -80vw;
+      }
+      100% {
+        right: 0px;
+      }
+    }
+    animation: nav-fade-in 0.5s forwards;
+    padding: 0.2rem;
+    .mobile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.1rem;
+      img {
+        width: 0.24rem;
+      }
+    }
+    .mobile-nav-list > div {
+      font-size: 0.18rem;
+      height: 0.4rem;
+      line-height: 0.4rem;
+      border-bottom: 1px solid #6d6d6d;
+      margin-bottom: 0.2rem;
+      &.active {
+        color: #6cffd0;
+      }
+    }
+    .action-button {
+      width: 160px;
+      height: 40px;
+      text-align: center;
+      line-height: 40px;
+      color: #101927;
+      background-color: #6cffd0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  }
+}

@@ -1,0 +1,92 @@
+.tooltip {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tooltip-message {
+    display: none;
+    position: absolute;
+    z-index: 1000;
+    width: max-content;
+    max-height: 300px;
+    max-width: 400px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-size: 14px;
+    background-color: #323c3a;
+    padding: 20px;
+    border-radius: 8px;
+    line-height: 24px;
+    .message-title {
+      color: #fff;
+    }
+    .message-content {
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+  &:hover {
+    .tooltip-message {
+      display: block;
+      @media screen and (max-width: 1024px) {
+        display: none;
+      }
+    }
+    .message-angle {
+      display: block;
+      @media screen and (max-width: 1024px) {
+        display: none;
+      }
+    }
+  }
+
+  .message-angle {
+    display: none;
+    width: 20px;
+    height: 20px;
+    background-color: #323c3a;
+    position: absolute;
+    z-index: 1000;
+  }
+
+  .direction-1 {
+    bottom: calc(100% + 20px);
+    left: -100%;
+    & + .message-angle {
+      bottom: calc(100% + 13px);
+      transform: rotate(45deg);
+    }
+  }
+  .direction-2 {
+    top: calc(100% + 15px);
+    left: -100%;
+    & + .message-angle {
+      top: calc(100% + 7px);
+      transform: rotate(45deg);
+    }
+  }
+  .direction-3 {
+    top: calc(100% + 15px);
+    right: -100%;
+    & + .message-angle {
+      top: calc(100% + 7px);
+      transform: rotate(45deg);
+    }
+  }
+  .direction-4 {
+    bottom: calc(100% + 20px);
+    right: -100%;
+    & + .message-angle {
+      bottom: calc(100% + 13px);
+      transform: rotate(45deg);
+    }
+  }
+}

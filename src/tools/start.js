@@ -1,0 +1,99 @@
+import { ethers } from "ethers";
+import globalConfig from "../globalConfig";
+import ContractUtil from "./ContractUtil";
+import ValueUtil from "./ValueUtil";
+
+export default class Starter {
+  static async start() {
+    let { priceInfo = {} } = await ValueUtil.getPreparatoryInfo();
+
+    if (process.env.NODE_ENV === "development") {
+      console.log(priceInfo);
+    }
+
+    let retProjectInfo = await this.calcProjectInfo(priceInfo);
+    return retProjectInfo;
+  }
+
+  static async calcProjectInfo(priceInfo) {
+    let poolList = await this.initializePool(globalConfig.poolList, priceInfo);
+
+    let totalTvl = 0;
+    poolList.forEach((item) => {
+      totalTvl += item.tvl;
+    });
+
+    return {
+      poolList,
+      projectInfo: {
+        totalTvl,
+      },
+    };
+  }
+
+  static async initializePool(configPools, priceInfo) {
+    configPools = configPools.filter((pool) => !pool.isLp);
+    let farmAddressSet = new Set();
+    configPools.forEach((item) => {
+      farmAddressSet.add(item.farmAddress);
+    });
+    let processedPools = [];
+
+    for (const farmAddress of farmAddressSet) {
+      let poolTvls = await ContractUtil.getPoolTotalTvl(farmAddress);
+
+      let poolTvlMap = {};
+      poolTvls.forEach((element) => {
+        poolTvlMap[element.pid.toNumber()] = element;
+      });
+      let pools = configPools.filter((item) => item.farmAddress === farmAddress);
+
+      pools = this._processPoolTvlAndPrice(pools, poolTvlMap, priceInfo);
+      this._processRewardPrice(pools, priceInfo);
+      // pools = this._processApyInfo(pools);
+      processedPools.push(...pools);
+    }
+    return processedPools;
+  }
+
+  static _processPoolTvlAndPrice(configPools, poolTvlMap, priceInfo) {
+    let poolInfos = configPools.map((element) => {
+      let poolTvl = poolTvlMap[element.pid];
+      if (poolTvl === undefined) {
+        return element;
+      }
+
+      let tvl = ethers.utils.formatUnits(poolTvl.tvl, element.decimals);
+      let priceKey = element.priceKey === undefined ? element.tokenName.toUpperCase() : element.priceKey.toUpperCase();
+      let price = priceInfo[priceKey] === undefined ? element.price : priceInfo[priceKey];
+
+      return {
+        ...element,
+        tvl: parseFloat((parseFloat(tvl) * price).toFixed(2)),
+        price,
+      };
+    });
+    return poolInfos;
+  }
+
+  static _processRewardPrice(poolInfos, priceInfo) {
+    poolInfos.forEach((item) => {
+      item.rewardTokenInfos.forEach((rewardInfo) => {
+        let price = priceInfo[rewardInfo.tokenName.toUpperCase()] === undefined ? rewardInfo.price : priceInfo[rewardInfo.tokenName.toUpperCase()];
+        rewardInfo.price = price;
+      });
+    });
+  }
+
+  static _processApyInfo(poolInfos) {
+    return poolInfos.map((item) => {
+      return this._processApyForItem(item);
+    });
+  }
+
+  static _processApyForItem(item) {
+    return {
+      ...item,
+    };
+  }
+}

@@ -1,0 +1,173 @@
+export const PRICE_API = "";
+
+export const TG_LINK = "https://t.me/+ep1AGs1swvE5MmQ1";
+export const MEDIUM_LINK = "https://medium.com/@theofficialspringx";
+export const DISCORD_LINK = "https://discord.gg/q4mg7yk6";
+export const TWITTER_LINK = "https://x.com/SpringX_org";
+
+let PROJECT_INFO = {
+  chainId: "0x2611",
+  chainName: "Plasma Mainnet",
+  nativeCurrency: {
+    name: "XPL",
+    symbol: "XPL",
+    decimals: 18,
+  },
+  initialSupply: 0,
+  dailySupply: 0,
+  chainGasTokenAddress: "0x0000000000000000000000000000000000000000",
+  projectLiquidityAddress: "",
+  rpcList: ["https://rpc.plasma.to"],
+  projectTokenKey: "",
+  farmAddress: "0xB489631fC37548a17A77F6EaA72302349dAB9505",
+};
+
+let POOL_LIST_INFO = [
+  {
+    id: 100,
+    pid: 0,
+    tokenName: "USDT0",
+    coingeckoKey: "usdt0",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/usdt0/ohlc?vs_currency=usd&days=7",
+    platform: "AAVE",
+    isLp: false,
+    logo: "/assets/coins/usdt0.svg",
+    properties: [],
+    address: "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+    farmAddress: PROJECT_INFO.farmAddress,
+    decimals: 6,
+    rewardTokenInfos: [
+      {
+        tokenName: "USDT0",
+        tokenAddress: "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+        tokenDecimals: 6,
+        img: "/assets/token/usdt0.svg",
+        price: 1,
+      },
+    ],
+    price: 1,
+    tvl: 0,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 101,
+    pid: 1,
+    tokenName: "USDe",
+    coingeckoKey: "ethena-usde",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/ethena-usde/ohlc?vs_currency=usd&days=7",
+    platform: "AAVE",
+    isLp: false,
+    logo: "/assets/coins/usde.svg",
+    properties: [],
+    address: "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+    farmAddress: PROJECT_INFO.farmAddress,
+    decimals: 18,
+    rewardTokenInfos: [
+      {
+        tokenName: "USDe",
+        tokenAddress: "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+        tokenDecimals: 18,
+        img: "/assets/token/usde.svg",
+        price: 1,
+      },
+    ],
+    price: 1,
+    tvl: 0,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 102,
+    pid: 2,
+    tokenName: "xUSD",
+    coingeckoKey: "staked-stream-usd",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/staked-stream-usd/ohlc?vs_currency=usd&days=7",
+    platform: "AAVE",
+    isLp: false,
+    logo: "/assets/coins/xusd.svg",
+    properties: [],
+    address: "0x6eAf19b2FC24552925dB245F9Ff613157a7dbb4C",
+    farmAddress: PROJECT_INFO.farmAddress,
+    decimals: 6,
+    rewardTokenInfos: [
+      {
+        tokenName: "xUSD",
+        tokenAddress: "0x6eAf19b2FC24552925dB245F9Ff613157a7dbb4C",
+        tokenDecimals: 6,
+        img: "/assets/token/xusd.svg",
+        price: 1,
+      },
+    ],
+    price: 1,
+    tvl: 0,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 103,
+    pid: 3,
+    tokenName: "USDai",
+    coingeckoKey: "usdai",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/usdai/ohlc?vs_currency=usd&days=7",
+    platform: "Euler",
+    isLp: false,
+    logo: "/assets/coins/usdai.png",
+    properties: [],
+    address: "0x0A1a1A107E45b7Ced86833863f482BC5f4ed82EF",
+    farmAddress: PROJECT_INFO.farmAddress,
+    decimals: 18,
+    rewardTokenInfos: [
+      {
+        tokenName: "USDai",
+        tokenAddress: "0x0A1a1A107E45b7Ced86833863f482BC5f4ed82EF",
+        tokenDecimals: 18,
+        img: "/assets/token/usdai.png",
+        price: 1,
+      },
+    ],
+    price: 1,
+    tvl: 0,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 104,
+    pid: 4,
+    tokenName: "WETH",
+    coingeckoKey: "stargate-bridged-weth",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/stargate-bridged-weth/ohlc?vs_currency=usd&days=7",
+    platform: "AAVE",
+    isLp: false,
+    logo: "/assets/coins/weth.svg",
+    properties: [],
+    address: "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",
+    farmAddress: PROJECT_INFO.farmAddress,
+    decimals: 18,
+    rewardTokenInfos: [
+      {
+        tokenName: "WETH",
+        tokenAddress: "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",
+        tokenDecimals: 18,
+        img: "/assets/token/weth.png",
+        price: 1,
+      },
+    ],
+    price: 1,
+    tvl: 0,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+];
+
+const GLOBAL_CONFIG = {
+  ...PROJECT_INFO,
+  poolList: POOL_LIST_INFO,
+};
+
+export default GLOBAL_CONFIG;
