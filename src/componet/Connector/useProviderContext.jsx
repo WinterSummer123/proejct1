@@ -14,7 +14,6 @@ const MMSDK = new MetaMaskSDK({
     url: window.location.href,
   },
 });
-
 const coinbaseWallet = new CoinbaseWalletSDK({
   appName: "SpringX",
   appLogoUrl: "",
@@ -55,12 +54,10 @@ export function ConnectorContextProvider({ children }) {
 
   async function metamaskConnect() {
     const provider = MMSDK.getProvider();
-
     if (provider === null) {
       tipRef.current.tip("Please install MetaMask!");
       return false;
     }
-
     let accounts = [];
     try {
       accounts = await provider.request({ method: "eth_requestAccounts" });
@@ -76,20 +73,20 @@ export function ConnectorContextProvider({ children }) {
   }
 
   async function conibaseConnect() {
-    const coinbaseProvider = coinbaseWallet.makeWeb3Provider();
-
-    try {
-      let accounts = await coinbaseProvider.request({ method: "eth_requestAccounts" });
-      initializeInfo(coinbaseProvider, accounts);
-      ContractUtil.detectChain(coinbaseProvider);
-    } catch (error) {
-      tipRef.current.tip(error.message);
-      setIsConnected(false);
-      setCurrentAccount(null);
-      return false;
-    }
-
-    return true;
+    // const coinbaseProvider = coinbaseWallet.makeWeb3Provider();
+    // try {
+    //   let accounts = await coinbaseProvider.request({
+    //     method: "eth_requestAccounts",
+    //   });
+    //   initializeInfo(coinbaseProvider, accounts);
+    //   ContractUtil.detectChain(coinbaseProvider);
+    // } catch (error) {
+    //   tipRef.current.tip(error.message);
+    //   setIsConnected(false);
+    //   setCurrentAccount(null);
+    //   return false;
+    // }
+    // return true;
   }
 
   async function okxConnect() {
@@ -127,9 +124,11 @@ export function ConnectorContextProvider({ children }) {
 
       const provider = MMSDK.getProvider();
       if (provider !== undefined) {
-        accounts = await provider.request({
-          method: "eth_accounts",
-        });
+        try {
+          accounts = await provider.request({
+            method: "eth_accounts",
+          });
+        } catch (error) {}
         if (accounts?.length > 0) {
           initializeInfo(provider, accounts);
           return;
@@ -157,7 +156,6 @@ export function ConnectorContextProvider({ children }) {
         }
       } catch (error) {}
     }
-
     detectIsRequestAccount();
   }, []);
 

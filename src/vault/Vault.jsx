@@ -3,6 +3,10 @@ import React, { useEffect, useRef, useState } from "react";
 import "./vault.scss";
 import Header from "../componet/header/Header";
 import sortIcon from "./img/sortIcon.svg";
+import safeIcon from "./img/safeIcon.svg";
+import riskLevel1 from "./img/riskLevel1.svg";
+import tipIcon from "./img/tipIcon.svg";
+
 import { useLocation, useNavigate } from "react-router-dom";
 import Bottom from "../componet/bottom/Bottom";
 import { useProjectContext } from "../componet/ProjectProvider";
@@ -12,23 +16,46 @@ import ToolUtil from "../tools/Tool";
 import ContractUtil from "../tools/ContractUtil";
 import { ethers } from "ethers";
 
+function getRiskLevelImg(level) {
+  switch (level) {
+    case 1:
+      return riskLevel1;
+    default:
+      return riskLevel1;
+  }
+}
+
 function disposePools(originPools, userDepositInfo) {
   let totalDeposit = 0,
     totalEarned = 0;
   let pools = originPools.map((pool) => {
     let userInfo = userDepositInfo[pool.id];
     if (userInfo === undefined) {
-      return pool;
+      return {
+        ...pool,
+        youDepositedAmount: 0,
+        unclaimedYieldAmount: 0,
+      };
     }
-    let deposited = parseFloat(ethers.utils.formatUnits(userInfo.staked, pool.decimals)) * pool.price;
-    let earned = parseFloat(ethers.utils.formatUnits(userInfo.pending, pool.decimals)) * pool.price;
+    let depositedAmount = parseFloat(
+      ethers.utils.formatUnits(userInfo.staked, pool.decimals),
+    );
+    let earnedAmount = parseFloat(
+      ethers.utils.formatUnits(userInfo.pending, pool.decimals),
+    );
+
+    let deposited = depositedAmount * pool.price;
+    let earned = earnedAmount * pool.price;
+
     totalDeposit += deposited;
     totalEarned += earned;
 
     return {
       ...pool,
+      youDepositedAmount: depositedAmount,
       youDeposited: deposited,
       unclaimedYield: earned,
+      unclaimedYieldAmount: earnedAmount,
     };
   });
   return {
@@ -47,8 +74,11 @@ function sortPools(originPools, sortType, isDesc) {
       return isDesc === 1 ? item1.tvl - item2.tvl : item2.tvl - item1.tvl;
     }
     if (sortType === 1) {
-      return isDesc === 1 ? item1.boostApr - item2.boostApr : item2.boostApr - item1.boostApr;
+      return isDesc === 1
+        ? item1.totalApr - item2.totalApr
+        : item2.totalApr - item1.totalApr;
     }
+    return 0;
   });
 }
 
@@ -64,6 +94,7 @@ export default function Vault() {
   const interRef = useRef(null);
 
   let totalTvl = 0,
+    currentWalletBalance = 0,
     currentUserDeposited = 0,
     currentUserEarned = 0;
 
@@ -79,10 +110,17 @@ export default function Vault() {
   currentUserDeposited = ret.totalDeposit;
   currentUserEarned = ret.totalEarned;
   sortPools(pools, sortType, isDesc);
+
+  let topApyList = pools
+    .slice()
+    .sort((p1, p2) => {
+      return p2.totalApr - p1.totalApr;
+    })
+    .slice(0, 3);
+
   if (!showAll) {
     pools = pools.filter((item) => item.youDeposited !== 0);
   }
-
   async function loadUserInfo(currentAccount) {
     if (ToolUtil.isAccountBlank(currentAccount)) {
       setUserDepositInfo({});
@@ -90,7 +128,11 @@ export default function Vault() {
     }
 
     let reqPromise = pools.map((pool) => {
-      return ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress);
+      return ContractUtil.getUserInfo(
+        pool.pid,
+        currentAccount,
+        pool.farmAddress,
+      );
     });
     let repArray = await Promise.all(reqPromise);
     let retMap = {};
@@ -131,21 +173,57 @@ export default function Vault() {
       <Header />
       <div className="vault-header">
         <div className="title">
-          <p>Vault</p>
-          <p>Supply single-assets as loans, earn bluechips and native token reward!</p>
+          <div className="info">
+            <p>Vault</p>
+            <p>
+              Supply single-assets as loans, earn bluechips and native token
+              reward!
+            </p>
+          </div>
+          <div className="info-right">
+            <div>
+              <span>TVL</span>
+              <span>{ToolUtil.formatNumber(totalTvl)}</span>
+            </div>
+            <div>
+              <span>Average APY</span>
+              <span>{ToolUtil.formatPercentage(11)}</span>
+            </div>
+          </div>
         </div>
-        <div className="data-panel">
-          <div className="data-item">
-            <span>Total Supplied</span>
-            <span>{ToolUtil.formatPrice(totalTvl)}</span>
+        <div className="data-overview">
+          <div className="data-panel">
+            <div className="panel-title">Top APY</div>
+            <div className="panel-data">
+              {topApyList.map((pool, index) => {
+                return (
+                  <div className="data-item" key={index}>
+                    <div key={pool.toke}>
+                      <img src={pool.logo} alt="" />
+                      <span>{pool.tokenName}</span>
+                    </div>
+                    <div>{ToolUtil.formatPercentage(pool.totalApr)}</div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <div className="data-item">
-            <span>Deposits</span>
-            <span>{ToolUtil.formatPrice(currentUserDeposited)}</span>
-          </div>
-          <div className="data-item">
-            <span>Earnings</span>
-            <span>{currentUserEarned < 0.01 ? (currentUserEarned === 0 ? "$0" : "<$0.01") : ToolUtil.formatPrice(currentUserEarned)}</span>
+          <div className="data-panel">
+            <div className="panel-title">My Portfolio</div>
+            <div className="panel-data">
+              <div className="data-item">
+                <div>Deposits</div>
+                <div>{ToolUtil.formatPrice(currentUserDeposited)}</div>
+              </div>
+              <div className="data-item">
+                <div>Earnings</div>
+                <div>{ToolUtil.formatPrice(currentUserEarned)}</div>
+              </div>
+              <div className="data-item">
+                <div>Wallet Balance</div>
+                <div>{ToolUtil.formatPrice(currentWalletBalance)}</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -170,7 +248,8 @@ export default function Vault() {
         </div>
         <div className="vault-list">
           <div className="list-header">
-            <div>Coin</div>
+            <div>Token</div>
+            <div>Market</div>
             <div
               style={{ cursor: "pointer" }}
               className={sortType === 0 ? "sort" : ""}
@@ -181,6 +260,7 @@ export default function Vault() {
               <span>TVL</span>
               <img src={sortIcon} alt="" />
             </div>
+            <div>Risk Level</div>
             <div
               style={{ cursor: "pointer" }}
               className={sortType === 1 ? "sort" : ""}
@@ -188,11 +268,20 @@ export default function Vault() {
                 handleSortClick(1);
               }}
             >
-              <span>APR</span>
+              <span>Reward APY</span>
               <img src={sortIcon} alt="" />
             </div>
-            <div>Deposited</div>
-            <div>Unclaimed Yield</div>
+            <div
+              style={{ cursor: "pointer" }}
+              className={sortType === 2 ? "sort" : ""}
+              onClick={() => {
+                handleSortClick(2);
+              }}
+            >
+              <span>Deposited</span>
+              <img src={sortIcon} alt="" />
+            </div>
+            <div>Available Yield</div>
           </div>
           <div className="list-body">
             {pools.map((pool) => {
@@ -204,24 +293,96 @@ export default function Vault() {
                     nav(`/Vault/${pool.farmAddress}/${pool.address}`);
                   }}
                 >
-                  <div className="item-coin" data-name="Coin">
+                  <div className="item-coin" data-name="Token">
                     <img src={pool.logo} alt="" />
                     <div>
-                      <span>{pool.tokenName}</span>
-                      <span>{pool.platform}</span>
+                      <div>
+                        <span>{pool.tokenName}</span>
+                        <img src={safeIcon} alt="" />
+                      </div>
+                      <div>
+                        {pool.properties.map((item, index) => {
+                          return (
+                            <span key={index} style={item.style}>
+                              {item.text}
+                            </span>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
-                  <div className="item-tvl" data-name="TVL">
-                    {ToolUtil.formatPrice(pool.tvl)}
+                  <div className="item-platform" data-name="Market">
+                    <img src={pool.platformImg} alt="" />
+                    <span>{pool.platform}</span>
                   </div>
-                  <div className="item-apr" data-name="APR">
-                    {ToolUtil.formatPercentage(pool.boostApr)}
+                  <div className="item-tvl" data-name="TVL">
+                    <span>{ToolUtil.formatPrice(pool.tvl)}</span>
+                    <span>
+                      {pool.tvlAmount < 0.01
+                        ? pool.tvlAmount !== 0
+                          ? "<0.01"
+                          : "0"
+                        : ToolUtil.formatNumber(pool.tvlAmount)}
+                    </span>
+                  </div>
+                  <div className="item-risk" data-name="Risk Level">
+                    <img src={getRiskLevelImg(pool.riskLevel)} alt="" />
+                  </div>
+                  <div className="item-apy" data-name="Reward APY">
+                    <div>
+                      <div>
+                        <span>{ToolUtil.formatPercentage(pool.totalApr)}</span>
+                        <img src={tipIcon} alt="" />
+                      </div>
+                      <div className="tip-panel">
+                        <div>
+                          <span>Strategy</span>
+                          <span>
+                            {ToolUtil.formatPercentage(
+                              pool.poolApr + pool.reinvestmentApr,
+                            )}
+                          </span>
+                        </div>
+                        <div>
+                          <span>Boost</span>
+                          <span>
+                            {ToolUtil.formatPercentage(pool.boostApr)}
+                          </span>
+                        </div>
+                        <div>
+                          <span>Total Reward APY</span>
+                          <span>
+                            {ToolUtil.formatPercentage(pool.totalApr)}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div className="item-deposited" data-name="Deposited">
-                    {ToolUtil.formatPrice(pool.youDeposited)}
+                    <span>{ToolUtil.formatPrice(pool.youDeposited)}</span>
+                    <span>
+                      {pool.youDepositedAmount < 0.01
+                        ? pool.youDepositedAmount === 0
+                          ? "0"
+                          : "<0.01"
+                        : ToolUtil.formatNumber(pool.youDepositedAmount)}
+                    </span>
                   </div>
                   <div className="item-yield" data-name="Unclaimed Yield">
-                    {pool.unclaimedYield < 0.01 ? (pool.unclaimedYield == 0 ? "$0" : "<$0.01") : ToolUtil.formatPrice(pool.unclaimedYield)}
+                    <span>
+                      {pool.unclaimedYield < 0.01
+                        ? pool.unclaimedYield === 0
+                          ? "$0"
+                          : "<$0.01"
+                        : ToolUtil.formatPrice(pool.unclaimedYield)}
+                    </span>
+                    <span>
+                      {pool.unclaimedYieldAmount < 0.01
+                        ? pool.unclaimedYieldAmount === 0
+                          ? "0"
+                          : "<0.01"
+                        : ToolUtil.formatNumber(pool.unclaimedYieldAmount)}
+                    </span>
                   </div>
                 </div>
               );

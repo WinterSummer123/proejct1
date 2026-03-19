@@ -1,5 +1,11 @@
 #operation {
-  background: radial-gradient(circle at 50% 100%, rgba(10, 96, 56, 0.3) 150px, rgba(7, 79, 44, 0.2) 300px, #021a12 400px, #010f0a);
+  background: radial-gradient(
+    circle at 50% 100%,
+    rgba(10, 96, 56, 0.3) 150px,
+    rgba(7, 79, 44, 0.2) 300px,
+    #021a12 400px,
+    #010f0a
+  );
   .operation-header {
     width: 1330px;
     margin: 0 auto;
@@ -26,14 +32,25 @@
     }
     .asset-info {
       margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+
+      background: #161f1d;
+      border: 1px solid rgba(108, 255, 208, 0.16);
+      border-radius: 8px;
+      padding: 20px 60px 20px 20px;
       @media screen and (max-width: 1024px) {
         margin-top: 0.2rem;
+        row-gap: 0.2rem;
       }
       .asset-name {
         display: flex;
         align-items: center;
         font-size: 32px;
         font-weight: 600;
+
         img {
           width: 40px;
           height: 40px;
@@ -48,14 +65,38 @@
           }
         }
       }
-      .asset-desc {
-        margin-top: 20px;
-        font-size: 14px;
-        line-height: 24px;
+      .asset-meta-wrapper {
+        display: flex;
+        align-items: center;
+        column-gap: 100px;
+
+        .meta {
+          span {
+            display: block;
+            &:first-of-type {
+              font-size: 14px;
+              color: rgba(255, 255, 255, 0.6);
+            }
+            &:last-of-type {
+              margin-top: 2px;
+              font-size: 20px;
+              font-weight: 600;
+            }
+          }
+        }
         @media screen and (max-width: 1024px) {
-          margin-top: 0.2rem;
-          font-size: 0.14rem;
-          line-height: 0.22rem;
+          width: 100%;
+          column-gap: 0px;
+          justify-content: space-between;
+          .meta {
+            span:first-of-type {
+              font-size: 0.14rem;
+            }
+            span:last-of-type {
+              font-size: 0.2rem;
+              margin-top: 0.02rem;
+            }
+          }
         }
       }
     }
@@ -76,40 +117,53 @@
     }
 
     .operation-left {
-      .statistic-panel {
+      .rewardInfo-panel {
         border-radius: 8px;
         background: #161f1d;
         .panel-header {
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-          padding: 20px;
+          padding: 20px 20px 10px 20px;
+
           @media screen and (max-width: 1024px) {
             padding: 0.1rem;
             border-bottom: none;
           }
           .title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             font-size: 20px;
             font-weight: 600;
+            span:last-of-type {
+              color: #6cffd0;
+            }
             @media screen and (max-width: 1024px) {
               font-size: 0.18rem;
             }
           }
           .data-wrapper {
-            padding: 20px 20px 0px 20px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            column-gap: 10px;
-            @media screen and (max-width: 1024px) {
-              padding: 0.2rem 0rem 0rem 0rem;
-              grid-template-columns: 1fr 1fr;
-              row-gap: 0.2rem;
-            }
             div {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              height: 50px;
+              line-height: 50px;
+              font-size: 16px;
+              border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+              @media screen and (max-width: 1024px) {
+                height: 0.5rem;
+                line-height: 0.5rem;
+                font-size: 0.16rem;
+              }
               span {
-                display: block;
                 &:first-of-type {
                   color: rgba(255, 255, 255, 0.6);
-                  font-size: 14px;
-                  margin-bottom: 10px;
+                }
+              }
+              &:last-of-type {
+                border-bottom: none;
+                span {
+                  color: rgba(232, 175, 76, 1);
                 }
               }
             }
@@ -117,6 +171,7 @@
         }
         .price-chart {
           padding: 25px 10px;
+
           .title {
             margin-left: 10px;
             font-weight: 600;
@@ -132,22 +187,141 @@
           }
         }
       }
-      .safety-panel {
-        margin-top: 24px;
+      .introduction-panel {
+        margin-top: 20px;
         border-radius: 8px;
         background: #161f1d;
-        padding: 20px;
-        .title {
-          font-size: 20px;
-          font-weight: 600;
+        @media screen and (max-width: 1024px) {
+          margin-top: 0.2rem;
+          border-radius: 0.08rem;
         }
-        .info-wrapper {
-          .info-item {
-            margin-top: 12px;
-            display: flex;
-            align-items: center;
-            & > span {
-              margin: 0px 10px;
+        .toggle {
+          padding: 0px 20px;
+          height: 50px;
+          line-height: 50px;
+          display: flex;
+          align-items: center;
+          column-gap: 40px;
+          color: rgba(255, 255, 255, 0.6);
+          @media screen and (max-width: 1024px) {
+            padding: 0rem 0.1rem;
+            column-gap: 0.2rem;
+            font-size: 0.16rem;
+          }
+          div {
+            cursor: pointer;
+          }
+          .active {
+            color: rgba(255, 255, 255, 1);
+            font-size: 20px;
+            font-weight: 600;
+            @media screen and (max-width: 1024px) {
+              font-size: 0.18rem;
+            }
+          }
+        }
+        .data-wrapper {
+          display: none;
+          &.active {
+            display: block;
+          }
+          .data-row {
+            // min-height: 100px;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            &:first-of-type {
+              border-top: none;
+            }
+            @media screen and (max-width: 1024px) {
+              padding: 0.1rem;
+              font-size: 0.14rem;
+            }
+
+            & > p {
+              height: 24px;
+              line-height: 24px;
+              @media screen and (max-width: 1024px) {
+                height: 0.2rem;
+                line-height: 0.2rem;
+              }
+            }
+            & > div:last-of-type {
+              margin-top: 10px;
+              line-height: 24px;
+              @media screen and (max-width: 1024px) {
+                line-height: 0.2rem;
+              }
+              &.flex-row {
+                display: flex;
+                align-items: center;
+                column-gap: 60px;
+                @media screen and (max-width: 1024px) {
+                  column-gap: 0.5rem;
+                }
+                .cell {
+                  & > div:first-of-type {
+                    font-size: 14px;
+                    color: rgba(255, 255, 255, 0.6);
+                    margin-bottom: 6px;
+                    @media screen and (max-width: 1024px) {
+                      margin-bottom: 0.1rem;
+                    }
+                  }
+                  &.apy-cell {
+                    position: relative;
+                    & > div {
+                      display: flex;
+                      align-items: center;
+                      cursor: pointer;
+                      img {
+                        margin-left: 10px;
+                        @media screen and (max-width: 1024px) {
+                          margin-left: 0.05rem;
+                        }
+                      }
+                    }
+                    .tip-panel {
+                      display: none;
+                      position: absolute;
+                      left: calc(100% + 20px);
+                      top: 0%;
+                      padding: 10px;
+                      width: 200px;
+                      border-radius: 8px;
+                      border: 1px solid rgba(108, 255, 208, 0.16);
+                      background: #03130e;
+                      font-size: 12px;
+
+                      div {
+                        display: flex;
+                        justify-content: space-between;
+                      }
+                    }
+                    &:hover {
+                      .tip-panel {
+                        display: block;
+                      }
+                      @media screen and (max-width: 1024px) {
+                        .tip-panel {
+                          display: none;
+                        }
+                      }
+                    }
+                  }
+                  &.fee-cell {
+                    div:last-of-type {
+                      display: inline-block;
+                      color: #6cffd0;
+                      span:last-of-type {
+                        font-size: 14px;
+                        color: rgba(255, 255, 255, 0.6);
+                        text-decoration: line-through;
+                        margin-left: 6px;
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }

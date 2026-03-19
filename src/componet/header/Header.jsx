@@ -25,7 +25,9 @@ export default function Header() {
         <div className="nav-info">
           <div className="nav-wrapper">
             <span
-              className={pathname === "/" || pathname === "/Home" ? "active" : ""}
+              className={
+                pathname === "/" || pathname === "/Home" ? "active" : ""
+              }
               onClick={() => {
                 nav("/Home");
               }}
@@ -33,7 +35,9 @@ export default function Header() {
               Home
             </span>
             <span
-              className={pathname.toLowerCase().startsWith("/vault") ? "active" : ""}
+              className={
+                pathname.toLowerCase().startsWith("/vault") ? "active" : ""
+              }
               onClick={() => {
                 nav("/Vault");
               }}
@@ -41,12 +45,24 @@ export default function Header() {
               Vault
             </span>
             <span
-              className={pathname.toLowerCase().startsWith("/farm") ? "active" : ""}
+              className={
+                pathname.toLowerCase().startsWith("/farm") ? "active" : ""
+              }
               onClick={() => {
                 nav("/Farm");
               }}
             >
               Farm
+            </span>
+            <span
+              className={
+                pathname.toLowerCase().startsWith("/stake") ? "active" : ""
+              }
+              onClick={() => {
+                nav("/Stake");
+              }}
+            >
+              Stake
             </span>
             <span>Docs</span>
           </div>
@@ -71,7 +87,11 @@ export default function Header() {
                   Connect Wallet
                 </div>
               ) : (
-                <div className="action-button">{currentAccount.slice(0, 6) + "..." + currentAccount.slice(-5)}</div>
+                <div className="action-button">
+                  {currentAccount.slice(0, 6) +
+                    "..." +
+                    currentAccount.slice(-5)}
+                </div>
               )}
             </>
           )}
@@ -98,7 +118,11 @@ export default function Header() {
             </div>
             <div className="mobile-nav-list">
               <div
-                className={pathname === "/" || pathname.toLowerCase() === "/home" ? "active" : ""}
+                className={
+                  pathname === "/" || pathname.toLowerCase() === "/home"
+                    ? "active"
+                    : ""
+                }
                 onClick={() => {
                   nav("/Home");
                 }}
@@ -106,7 +130,9 @@ export default function Header() {
                 Home
               </div>
               <div
-                className={pathname.toLowerCase().startsWith("/vault") ? "active" : ""}
+                className={
+                  pathname.toLowerCase().startsWith("/vault") ? "active" : ""
+                }
                 onClick={() => {
                   nav("/Vault");
                 }}
@@ -114,12 +140,24 @@ export default function Header() {
                 Vault
               </div>
               <div
-                className={pathname.toLowerCase().startsWith("/farm") ? "active" : ""}
+                className={
+                  pathname.toLowerCase().startsWith("/farm") ? "active" : ""
+                }
                 onClick={() => {
                   nav("/Farm");
                 }}
               >
                 Farm
+              </div>
+              <div
+                className={
+                  pathname.toLowerCase().startsWith("/stake") ? "active" : ""
+                }
+                onClick={() => {
+                  nav("/Stake");
+                }}
+              >
+                Stake
               </div>
               <div>Docs</div>
             </div>
@@ -133,7 +171,9 @@ export default function Header() {
                 Connect Wallet
               </div>
             ) : (
-              <div className="action-button">{currentAccount.slice(0, 6) + "..." + currentAccount.slice(-5)}</div>
+              <div className="action-button">
+                {currentAccount.slice(0, 6) + "..." + currentAccount.slice(-5)}
+              </div>
             )}
           </div>
         )}

@@ -1,6 +1,7 @@
 import Home from "../home/Home";
 import Operation from "../operation/Operation";
 import Vault from "../vault/Vault";
+import Stake from "../stake/Stake";
 
 const router = [
   {
@@ -18,6 +19,10 @@ const router = [
   {
     path: "/vault/:farmAddress/:coinAddress",
     element: <Operation />,
+  },
+  {
+    path: "/stake",
+    element: <Stake />,
   },
   {
     path: "/",

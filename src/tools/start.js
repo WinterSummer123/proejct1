@@ -46,11 +46,13 @@ export default class Starter {
       poolTvls.forEach((element) => {
         poolTvlMap[element.pid.toNumber()] = element;
       });
-      let pools = configPools.filter((item) => item.farmAddress === farmAddress);
+      let pools = configPools.filter(
+        (item) => item.farmAddress === farmAddress,
+      );
 
       pools = this._processPoolTvlAndPrice(pools, poolTvlMap, priceInfo);
       this._processRewardPrice(pools, priceInfo);
-      // pools = this._processApyInfo(pools);
+      pools = this._processApyInfo(pools);
       processedPools.push(...pools);
     }
     return processedPools;
@@ -63,13 +65,20 @@ export default class Starter {
         return element;
       }
 
-      let tvl = ethers.utils.formatUnits(poolTvl.tvl, element.decimals);
-      let priceKey = element.priceKey === undefined ? element.tokenName.toUpperCase() : element.priceKey.toUpperCase();
-      let price = priceInfo[priceKey] === undefined ? element.price : priceInfo[priceKey];
+      let tvlAmount = parseFloat(
+        ethers.utils.formatUnits(poolTvl.tvl, element.decimals),
+      );
+      let priceKey =
+        element.priceKey === undefined
+          ? element.tokenName.toUpperCase()
+          : element.priceKey.toUpperCase();
+      let price =
+        priceInfo[priceKey] === undefined ? element.price : priceInfo[priceKey];
 
       return {
         ...element,
-        tvl: parseFloat((parseFloat(tvl) * price).toFixed(2)),
+        tvl: parseFloat((tvlAmount * price).toFixed(2)),
+        tvlAmount: tvlAmount,
         price,
       };
     });
@@ -79,7 +88,10 @@ export default class Starter {
   static _processRewardPrice(poolInfos, priceInfo) {
     poolInfos.forEach((item) => {
       item.rewardTokenInfos.forEach((rewardInfo) => {
-        let price = priceInfo[rewardInfo.tokenName.toUpperCase()] === undefined ? rewardInfo.price : priceInfo[rewardInfo.tokenName.toUpperCase()];
+        let price =
+          priceInfo[rewardInfo.tokenName.toUpperCase()] === undefined
+            ? rewardInfo.price
+            : priceInfo[rewardInfo.tokenName.toUpperCase()];
         rewardInfo.price = price;
       });
     });
@@ -94,6 +106,7 @@ export default class Starter {
   static _processApyForItem(item) {
     return {
       ...item,
+      totalApr: item.poolApr + item.reinvestmentApr + item.boostApr,
     };
   }
 }

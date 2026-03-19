@@ -10,7 +10,8 @@ import { useConnectorContext } from "./useProviderContext";
 
 export default function ConnectorPanel(props) {
   const { closeCallback } = props;
-  const { metamaskConnect, conibaseConnect, browserConnect, okxConnect } = useConnectorContext();
+  const { metamaskConnect, conibaseConnect, browserConnect, okxConnect } =
+    useConnectorContext();
 
   async function onMetamaskClick() {
     let ret = await metamaskConnect();

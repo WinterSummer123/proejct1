@@ -6,7 +6,12 @@ import Bottom from "../componet/bottom/Bottom";
 import { useNavigate } from "react-router-dom";
 import { useProjectContext } from "../componet/ProjectProvider";
 import GLOBAL_CONFIG from "../globalConfig";
-import { DISCORD_LINK, MEDIUM_LINK, TG_LINK, TWITTER_LINK } from "../globalConfig";
+import {
+  DISCORD_LINK,
+  MEDIUM_LINK,
+  TG_LINK,
+  TWITTER_LINK,
+} from "../globalConfig";
 import ToolUtil from "../tools/Tool";
 
 export default function Home() {
@@ -54,7 +59,10 @@ export default function Home() {
             <div>
               Put Your <span>Crypto</span> to <span>Work Better</span>
             </div>
-            <div>A micro-managed and the very first yield aggregator launched on Hyperliquid.</div>
+            <div>
+              A micro-managed and the very first yield aggregator launched on
+              Hyperliquid.
+            </div>
             <div
               className="action-btn"
               onClick={() => {
@@ -87,7 +95,8 @@ export default function Home() {
         <div className="sub-text">Empowering the future</div>
         <div className="main-text">Investors & Partners</div>
         <div className="sub-text">
-          List of investors & integration partners that make Krystal tick. Together we build a better decentralized world.
+          List of investors & integration partners that make Krystal tick.
+          Together we build a better decentralized world.
         </div>
         <div className="partner-item-wrapper">
           <div>
@@ -118,8 +127,10 @@ export default function Home() {
             <div className="feature-item feature-item0">
               <div>Professional</div>
               <div>
-                SpringX employs distinct and meticulously-designed strategies in the field of yield farming. Years of expertise are centralized to
-                increase exposure to profits. 100% of your assets are utilized in signature lending and other protocols.
+                SpringX employs distinct and meticulously-designed strategies in
+                the field of yield farming. Years of expertise are centralized
+                to increase exposure to profits. 100% of your assets are
+                utilized in signature lending and other protocols.
               </div>
               <div>
                 <p></p>
@@ -128,8 +139,10 @@ export default function Home() {
             <div className="feature-item feature-item1">
               <div>User-centered</div>
               <div>
-                Users’ experiences are prioritized. At SpringX, you are entitled to free withdrawal at any time and zero performance fees charged.
-                Your engagement in a vibrant and active community is cherished. Mods respond to your questions ASAP.
+                Users’ experiences are prioritized. At SpringX, you are entitled
+                to free withdrawal at any time and zero performance fees
+                charged. Your engagement in a vibrant and active community is
+                cherished. Mods respond to your questions ASAP.
               </div>
               <div>
                 <p></p>
@@ -138,8 +151,10 @@ export default function Home() {
             <div className="feature-item feature-item2">
               <div>Risk-free</div>
               <div>
-                Your assets never leave your wallet while SpringX smart contracts enable earning automatically. Transactions are secured by multiple
-                safeguarding measures, shielding against malicious actors and fund misappropriation.
+                Your assets never leave your wallet while SpringX smart
+                contracts enable earning automatically. Transactions are secured
+                by multiple safeguarding measures, shielding against malicious
+                actors and fund misappropriation.
               </div>
               <div>
                 <p></p>
@@ -147,16 +162,31 @@ export default function Home() {
             </div>
           </div>
           <div className="right">
-            <img className="feature-img-0" src="/assets/home/mobile-feature0.png" alt="" />
-            <img className="feature-img-1" src="/assets/home/mobile-feature1.png" alt="" />
-            <img className="feature-img-2" src="/assets/home/mobile-feature2.png" alt="" />
+            <img
+              className="feature-img-0"
+              src="/assets/home/mobile-feature0.png"
+              alt=""
+            />
+            <img
+              className="feature-img-1"
+              src="/assets/home/mobile-feature1.png"
+              alt=""
+            />
+            <img
+              className="feature-img-2"
+              src="/assets/home/mobile-feature2.png"
+              alt=""
+            />
           </div>
         </div>
       </div>
       <div className="passion-box">
         <p>Your passive asset will earn for you</p>
         <p>Earn more, Earn easy</p>
-        <p>SpringX maximize the yields through efficient Auto-liquidity Management, seizing every earning opportunity on Plasma</p>
+        <p>
+          SpringX maximize the yields through efficient Auto-liquidity
+          Management, seizing every earning opportunity on Plasma
+        </p>
       </div>
       <div className="vault-nav-box">
         <div className="slider-wrapper">
@@ -256,7 +286,10 @@ export default function Home() {
       </div>
       <div className="media-box">
         <p>Unlock the boosted yields with us</p>
-        <p>SpringX optimizes the liquidity profitability supported by layered structures, ensuring the ultimate earning experience on Plasma</p>
+        <p>
+          SpringX optimizes the liquidity profitability supported by layered
+          structures, ensuring the ultimate earning experience on Plasma
+        </p>
         <div>
           <div
             onClick={() => {

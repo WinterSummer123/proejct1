@@ -4,10 +4,9 @@ import "./operation.scss";
 import Highcharts from "highcharts/highstock";
 import Header from "../componet/header/Header";
 import backImg from "./img/backIcon.svg";
-import safetyUpImg from "./img/safetyUp.svg";
-import ToolTip from "../componet/tooltip/ToolTip";
+import tipIcon from "./img/tipIcon.svg";
 import Bottom from "../componet/bottom/Bottom";
-import { data, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import ToolUtil from "../tools/Tool";
 import GLOBAL_CONFIG from "../globalConfig";
@@ -31,6 +30,8 @@ export default function Operation() {
   const [withdrawInputValue, setWithdrawInputValue] = useState("");
   const [isDeposit, setIsDeposit] = useState(true);
 
+  const [introductionIndex, setIntroductionIndex] = useState(0);
+
   const { provider, currentAccount, isConnected } = useConnectorContext();
   const project = useProjectContext();
 
@@ -42,9 +43,14 @@ export default function Operation() {
   const { coinAddress, farmAddress } = useParams();
 
   let isLp = pathname.toLowerCase().indexOf("Farm") > -1;
-  let pool = GLOBAL_CONFIG.poolList.find((item) => item.address === coinAddress && item.farmAddress === farmAddress);
+  let pool = GLOBAL_CONFIG.poolList.find(
+    (item) => item.address === coinAddress && item.farmAddress === farmAddress,
+  );
   if (project.loaded) {
-    pool = project.poolList.find((item) => item.address === coinAddress && item.farmAddress === farmAddress);
+    pool = project.poolList.find(
+      (item) =>
+        item.address === coinAddress && item.farmAddress === farmAddress,
+    );
   }
 
   if (pool === undefined) {
@@ -54,12 +60,22 @@ export default function Operation() {
     }
   }
 
-  let viewWalletAmount = parseFloat(ethers.utils.formatUnits(walletAmount, pool.decimals)),
-    viewDepositAmount = parseFloat(ethers.utils.formatUnits(depositAmount, pool.decimals)),
-    viewEarnedAmount = parseFloat(ethers.utils.formatUnits(earnedAmount, pool.decimals)),
-    viewApproveAmount = parseFloat(ethers.utils.formatUnits(approveAmount, pool.decimals)),
+  let viewWalletAmount = parseFloat(
+      ethers.utils.formatUnits(walletAmount, pool.decimals),
+    ),
+    viewDepositAmount = parseFloat(
+      ethers.utils.formatUnits(depositAmount, pool.decimals),
+    ),
+    viewEarnedAmount = parseFloat(
+      ethers.utils.formatUnits(earnedAmount, pool.decimals),
+    ),
+    viewApproveAmount = parseFloat(
+      ethers.utils.formatUnits(approveAmount, pool.decimals),
+    ),
     assetPrice = pool.price;
-  let showApprove = depositedInputValue !== "" && parseFloat(depositedInputValue) > viewApproveAmount;
+  let showApprove =
+    depositedInputValue !== "" &&
+    parseFloat(depositedInputValue) > viewApproveAmount;
 
   async function initChart() {
     let times = 0;
@@ -154,7 +170,11 @@ export default function Operation() {
       setEarnedAmount(ZERO);
       return;
     }
-    let ret = await ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress);
+    let ret = await ContractUtil.getUserInfo(
+      pool.pid,
+      currentAccount,
+      pool.farmAddress,
+    );
     if (ret === undefined) {
       return;
     }
@@ -169,7 +189,11 @@ export default function Operation() {
       return;
     }
 
-    let ret = await ContractUtil.getTokenAllowance(pool.address, pool.farmAddress, currentAccount);
+    let ret = await ContractUtil.getTokenAllowance(
+      pool.address,
+      pool.farmAddress,
+      currentAccount,
+    );
     if (ret !== undefined) {
       setApproveAmount(ret);
     }
@@ -194,6 +218,10 @@ export default function Operation() {
   }, [currentAccount]);
 
   async function handleApprove() {
+    if (ToolUtil.isAccountBlank(currentAccount)) {
+      setShowConnector(true);
+      return;
+    }
     let ret = await ContractUtil.detectChain(provider);
 
     if (!ret.status) {
@@ -222,7 +250,10 @@ export default function Operation() {
     if (ToolUtil.isValueBlank(depositedInputValue)) {
       return;
     }
-    let inputAmount = ethers.utils.parseUnits(depositedInputValue.toString(), pool.decimals);
+    let inputAmount = ethers.utils.parseUnits(
+      depositedInputValue.toString(),
+      pool.decimals,
+    );
 
     if (inputAmount.gt(walletAmount)) {
       setDepositedInputValue(viewWalletAmount.toString());
@@ -231,7 +262,13 @@ export default function Operation() {
 
     try {
       loadingRef.current.show();
-      await ContractUtil.deposit(pool.pid, pool.address, inputAmount, pool.farmAddress, provider);
+      await ContractUtil.deposit(
+        pool.pid,
+        pool.address,
+        inputAmount,
+        pool.farmAddress,
+        provider,
+      );
       loadUserDepositInfo(currentAccount);
       loadUserWalletInfo(currentAccount);
       setDepositedInputValue("");
@@ -252,7 +289,10 @@ export default function Operation() {
       return;
     }
 
-    let amount = ethers.utils.parseUnits(withdrawInputValue.toString(), pool.decimals);
+    let amount = ethers.utils.parseUnits(
+      withdrawInputValue.toString(),
+      pool.decimals,
+    );
 
     if (amount.gt(depositAmount)) {
       setWithdrawInputValue(viewDepositAmount.toString());
@@ -298,9 +338,19 @@ export default function Operation() {
       value = "0" + value;
     }
     if (isDeposit) {
-      return ToolUtil.fixDecimal(value, fixedNum, viewWalletAmount, pool.decimals);
+      return ToolUtil.fixDecimal(
+        value,
+        fixedNum,
+        viewWalletAmount,
+        pool.decimals,
+      );
     } else {
-      return ToolUtil.fixDecimal(value, fixedNum, viewDepositAmount, pool.decimals);
+      return ToolUtil.fixDecimal(
+        value,
+        fixedNum,
+        viewDepositAmount,
+        pool.decimals,
+      );
     }
   }
 
@@ -364,46 +414,46 @@ export default function Operation() {
               <img src={pool.logo} alt="" />
               <span>{pool.tokenName}</span>
             </div>
-            <div className="asset-desc">
-              This vault employs the Gauntlet max yield (TEN-VOL) strategy to earn yield. Off-chain Silverback bots fuse Gauntlet's
-              institutional-grade models with on-chain automation, rebalancing your assets every day into the top-yield blue-chip assets—eliminating
-              LVR, MEV, and slippage while staying 100% on Ethereum, with no cross-chain or duration drag. Just deposit; Cove handles the rest.
+            <div className="asset-meta-wrapper">
+              <div className="meta">
+                <span>TVL</span>
+                <span>{ToolUtil.formatPrice(pool.tvl)}</span>
+              </div>
+              <div className="meta">
+                <span>APY</span>
+                <span>{ToolUtil.formatPercentage(pool.totalApr)}</span>
+              </div>
+              <div className="meta">
+                <span>Price</span>
+                <span>{ToolUtil.formatPrice(pool.price)}</span>
+              </div>
             </div>
           </div>
         </div>
         <div className="operation-main">
           <div className="operation-left">
-            <div className="statistic-panel">
+            <div className="rewardInfo-panel">
               <div className="panel-header">
-                <div className="title">Statistics</div>
+                <div className="title">
+                  <span>Reward APY</span>
+                  <span>{ToolUtil.formatPercentage(pool.totalApr)}</span>
+                </div>
                 <div className="data-wrapper">
                   <div>
-                    <span>TVL</span>
-                    <span>{ToolUtil.formatPrice(pool.tvl)}</span>
+                    <span>Treasury</span>
+                    <span>{ToolUtil.formatPercentage(0)}</span>
                   </div>
                   <div>
-                    <span>APR</span>
+                    <span>Strategy</span>
+                    <span>
+                      {ToolUtil.formatPercentage(
+                        pool.poolApr + pool.reinvestmentApr,
+                      )}
+                    </span>
+                  </div>
+                  <div>
+                    <span>Boost</span>
                     <span>{ToolUtil.formatPercentage(pool.boostApr)}</span>
-                  </div>
-                  <div>
-                    <span>DEPOSITED</span>
-                    <span>
-                      {viewDepositAmount * assetPrice > 0.01
-                        ? ToolUtil.formatPrice(viewDepositAmount * assetPrice)
-                        : viewDepositAmount * assetPrice === 0
-                        ? "$0"
-                        : "<$0.01"}
-                    </span>
-                  </div>
-                  <div>
-                    <span>UNCLAIMED YIELD</span>
-                    <span>
-                      {viewEarnedAmount * assetPrice > 0.01
-                        ? ToolUtil.formatPrice(viewEarnedAmount * assetPrice)
-                        : viewEarnedAmount * assetPrice === 0
-                        ? "$0"
-                        : "<$0.01"}
-                    </span>
                   </div>
                 </div>
               </div>
@@ -412,28 +462,125 @@ export default function Operation() {
                 <div id="chartContainer">Loading...</div>
               </div>
             </div>
-            <div className="safety-panel">
-              <div className="title">Safety</div>
-              <div className="info-wrapper">
-                <div className="info-item">
-                  <img src={safetyUpImg} alt="" />
-                  <span>Low-Complexity Strategy</span>
-                  <ToolTip
-                    message={
-                      "This vault employs a streamlined, elegantly simple strategy with minimal moving components, ensuring the underlying code remains transparent, readable, and easy to audit. Since complexity amplifies risk, maintaining simplicity serves as a strong safeguard against implementation and operational vulnerabilities."
-                    }
-                    title={"Low-Complexity Strategy"}
-                  />
+            <div className="introduction-panel">
+              <div className="toggle">
+                <div
+                  className={introductionIndex === 0 ? "active" : ""}
+                  onClick={() => {
+                    setIntroductionIndex(0);
+                  }}
+                >
+                  About
                 </div>
-                <div className="info-item">
-                  <img src={safetyUpImg} alt="" />
-                  <span>Low-Complexity Strategy</span>
-                  <ToolTip
-                    message={
-                      "This vault employs a streamlined, elegantly simple strategy with minimal moving components, ensuring the underlying code remains transparent, readable, and easy to audit. Since complexity amplifies risk, maintaining simplicity serves as a strong safeguard against implementation and operational vulnerabilities."
-                    }
-                    title={"Low-Complexity Strategy"}
-                  />
+                <div
+                  className={introductionIndex === 1 ? "active" : ""}
+                  onClick={() => {
+                    setIntroductionIndex(1);
+                  }}
+                >
+                  Strategies
+                </div>
+                <div
+                  className={introductionIndex === 2 ? "active" : ""}
+                  onClick={() => {
+                    setIntroductionIndex(2);
+                  }}
+                >
+                  Risk
+                </div>
+              </div>
+              <div
+                className={
+                  introductionIndex === 0
+                    ? "data-wrapper active"
+                    : "data-wrapper"
+                }
+              >
+                <div className="data-row">
+                  <p>Description</p>
+                  <div>
+                    This vault employs the Gauntlet max yield (TEN-VOL) strategy
+                    to earn yield. This vault employs the Gauntlet max yield
+                    (TEN-VOL) strategy to earn yield.
+                  </div>
+                </div>
+                <div className="data-row">
+                  <p>APY</p>
+                  <div className="flex-row">
+                    <div className="cell apy-cell">
+                      <div>Est.APY</div>
+                      <div>
+                        <span>{ToolUtil.formatPercentage(pool.totalApr)}</span>
+                        <img src={tipIcon} alt="" />
+                        <div className="tip-panel">
+                          <div>
+                            <span>Strategy</span>
+                            <span>
+                              {ToolUtil.formatPercentage(
+                                pool.poolApr + pool.reinvestmentApr,
+                              )}
+                            </span>
+                          </div>
+                          <div>
+                            <span>Boost</span>
+                            <span>
+                              {ToolUtil.formatPercentage(pool.boostApr)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="cell">
+                      <div>Hist.APY</div>
+                      <div>20%</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="data-row">
+                  <p>Fees</p>
+                  <div className="flex-row">
+                    <div className="cell">
+                      <div>Management</div>
+                      <div>0%</div>
+                    </div>
+                    <div className="cell fee-cell">
+                      <div>Performance</div>
+                      <div>
+                        <span>0%</span>
+                        <span>5%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                className={
+                  introductionIndex === 1
+                    ? "data-wrapper active"
+                    : "data-wrapper"
+                }
+              >
+                <div className="data-row">
+                  <div>
+                    This vault employs the Gauntlet max yield (TEN-VOL) strategy
+                    to earn yield.This vault employs the Gauntlet max yield
+                    (TEN-VOL) strategy to earn yield.
+                  </div>
+                </div>
+              </div>
+              <div
+                className={
+                  introductionIndex === 2
+                    ? "data-wrapper active"
+                    : "data-wrapper"
+                }
+              >
+                <div className="data-row">
+                  <div>
+                    No risk score data available for this vault. If you are
+                    seeing this, please let us know in our discord server and we
+                    will get it added!
+                  </div>
                 </div>
               </div>
             </div>
@@ -452,10 +599,23 @@ export default function Operation() {
                   <div>Your Earnings</div>
                   <div className="icon-info">
                     <img src={pool.logo} alt="" />
-                    <span>{viewEarnedAmount < 0.0001 ? (viewEarnedAmount === 0 ? "0" : "<0.0001") : ToolUtil.formatNumber(viewEarnedAmount, 4)}</span>
+                    <span>
+                      {viewEarnedAmount < 0.0001
+                        ? viewEarnedAmount === 0
+                          ? "0"
+                          : "<0.0001"
+                        : ToolUtil.formatNumber(viewEarnedAmount, 4)}
+                    </span>
                   </div>
                 </div>
-                <div className={viewEarnedAmount > 0 ? "claim-action active" : "claim-action"} onClick={handleClaim}>
+                <div
+                  className={
+                    viewEarnedAmount > 0
+                      ? "claim-action active"
+                      : "claim-action"
+                  }
+                  onClick={handleClaim}
+                >
                   Claim
                 </div>
               </div>
@@ -528,10 +688,16 @@ export default function Operation() {
               <div className="action-button-panel">
                 {isDeposit ? (
                   <>
-                    <div className={showApprove ? "active" : ""} onClick={handleApprove}>
+                    <div
+                      className={showApprove ? "active" : ""}
+                      onClick={handleApprove}
+                    >
                       Approve
                     </div>
-                    <div className={!showApprove ? "active" : ""} onClick={handleDeposit}>
+                    <div
+                      className={!showApprove ? "active" : ""}
+                      onClick={handleDeposit}
+                    >
                       Deposit
                     </div>
                   </>

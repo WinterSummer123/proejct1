@@ -3,7 +3,12 @@ import React from "react";
 import "./bottom.scss";
 import { useLocation, useNavigate } from "react-router-dom";
 import ToolUtil from "../../tools/Tool";
-import { DISCORD_LINK, MEDIUM_LINK, TG_LINK, TWITTER_LINK } from "../../globalConfig";
+import {
+  DISCORD_LINK,
+  MEDIUM_LINK,
+  TG_LINK,
+  TWITTER_LINK,
+} from "../../globalConfig";
 
 export default function Bottom() {
   const nav = useNavigate();
@@ -48,6 +53,14 @@ export default function Bottom() {
             }}
           >
             Farm
+          </span>
+          <span
+            className={pathname.toLowerCase() === "/stake" ? "active" : ""}
+            onClick={() => {
+              nav("/Stake");
+            }}
+          >
+            Stake
           </span>
           <span>Docs</span>
         </div>

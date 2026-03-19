@@ -1,5 +1,11 @@
 #home {
-  background: radial-gradient(circle at 50% 100%, rgba(10, 96, 56, 0.3) 150px, rgba(7, 79, 44, 0.2) 300px, #021a12 400px, #010f0a);
+  background: radial-gradient(
+    circle at 50% 100%,
+    rgba(10, 96, 56, 0.3) 150px,
+    rgba(7, 79, 44, 0.2) 300px,
+    #021a12 400px,
+    #010f0a
+  );
 
   .home-main {
     background-image: url("./img/main-bg.jpg");
@@ -83,7 +89,13 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       column-gap: 40px;
-      display: none;
+      @media screen and (max-width: 1024px) {
+        width: 100%;
+        padding: 0rem 0.2rem;
+        grid-template-columns: 1fr;
+        column-gap: 0px;
+        row-gap: 0.2rem;
+      }
       & > div {
         display: flex;
         align-items: center;
@@ -93,8 +105,16 @@
         border: 1px solid rgba(108, 255, 208, 0.16);
         background: #161f1d;
         padding: 24px;
+        @media screen and (max-width: 1024px) {
+          height: 1rem;
+          border-radius: 0.12rem;
+          padding: 0.2rem;
+        }
         div:first-of-type {
           font-size: 14px;
+          @media screen and (max-width: 1024px) {
+            font-size: 0.14rem;
+          }
         }
         div:last-of-type {
           display: flex;
@@ -104,6 +124,12 @@
           img {
             margin-right: 10px;
           }
+          @media screen and (max-width: 1024px) {
+            font-size: 0.2rem;
+            img {
+              margin-right: 0.1rem;
+            }
+          }
         }
       }
     }
@@ -112,8 +138,8 @@
   .partners-box {
     display: none;
     margin: 0 auto;
-    width: 1330px;
     margin-top: 150px;
+    width: 1330px;
     text-align: center;
     .main-text {
       color: #6cffd0;
@@ -146,6 +172,7 @@
   .features-box {
     width: 1330px;
     margin: 0 auto;
+    margin-top: 150px;
     @media screen and (max-width: 1024px) {
       width: 100%;
       padding: 0rem 0.2rem;
