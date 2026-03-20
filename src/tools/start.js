@@ -46,9 +46,7 @@ export default class Starter {
       poolTvls.forEach((element) => {
         poolTvlMap[element.pid.toNumber()] = element;
       });
-      let pools = configPools.filter(
-        (item) => item.farmAddress === farmAddress,
-      );
+      let pools = configPools.filter((item) => item.farmAddress === farmAddress);
 
       pools = this._processPoolTvlAndPrice(pools, poolTvlMap, priceInfo);
       this._processRewardPrice(pools, priceInfo);
@@ -65,15 +63,9 @@ export default class Starter {
         return element;
       }
 
-      let tvlAmount = parseFloat(
-        ethers.utils.formatUnits(poolTvl.tvl, element.decimals),
-      );
-      let priceKey =
-        element.priceKey === undefined
-          ? element.tokenName.toUpperCase()
-          : element.priceKey.toUpperCase();
-      let price =
-        priceInfo[priceKey] === undefined ? element.price : priceInfo[priceKey];
+      let tvlAmount = parseFloat(ethers.utils.formatUnits(poolTvl.tvl, element.decimals));
+      let priceKey = element.priceKey === undefined ? element.tokenName.toUpperCase() : element.priceKey.toUpperCase();
+      let price = priceInfo[priceKey] === undefined ? element.price : priceInfo[priceKey];
 
       return {
         ...element,

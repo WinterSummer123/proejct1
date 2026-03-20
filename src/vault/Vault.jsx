@@ -37,12 +37,15 @@ function disposePools(originPools, userDepositInfo) {
         unclaimedYieldAmount: 0,
       };
     }
-    let depositedAmount = parseFloat(
-      ethers.utils.formatUnits(userInfo.staked, pool.decimals),
-    );
-    let earnedAmount = parseFloat(
-      ethers.utils.formatUnits(userInfo.pending, pool.decimals),
-    );
+    let depositedAmount = parseFloat(ethers.utils.formatUnits(userInfo.staked, pool.decimals));
+    let pendingAmount;
+    for (let i = 0; i < userInfo.rewardTokens.length; i++) {
+      if (userInfo.rewardTokens[i].toLowerCase() === pool.address.toLowerCase()) {
+        pendingAmount = userInfo.pendingAmounts[i];
+      }
+    }
+
+    let earnedAmount = parseFloat(ethers.utils.formatUnits(pendingAmount, pool.decimals));
 
     let deposited = depositedAmount * pool.price;
     let earned = earnedAmount * pool.price;
@@ -74,9 +77,7 @@ function sortPools(originPools, sortType, isDesc) {
       return isDesc === 1 ? item1.tvl - item2.tvl : item2.tvl - item1.tvl;
     }
     if (sortType === 1) {
-      return isDesc === 1
-        ? item1.totalApr - item2.totalApr
-        : item2.totalApr - item1.totalApr;
+      return isDesc === 1 ? item1.totalApr - item2.totalApr : item2.totalApr - item1.totalApr;
     }
     return 0;
   });
@@ -94,7 +95,7 @@ export default function Vault() {
   const interRef = useRef(null);
 
   let totalTvl = 0,
-    currentWalletBalance = 0,
+    averageApy = 0,
     currentUserDeposited = 0,
     currentUserEarned = 0;
 
@@ -110,6 +111,16 @@ export default function Vault() {
   currentUserDeposited = ret.totalDeposit;
   currentUserEarned = ret.totalEarned;
   sortPools(pools, sortType, isDesc);
+
+  let sum = 0,
+    count = 0;
+  pools
+    .filter((pool) => !pool.isLp)
+    .forEach((item) => {
+      sum += item.boostApr + item.reinvestmentApr + item.poolApr;
+      count++;
+    });
+  averageApy = sum / count;
 
   let topApyList = pools
     .slice()
@@ -128,11 +139,7 @@ export default function Vault() {
     }
 
     let reqPromise = pools.map((pool) => {
-      return ContractUtil.getUserInfo(
-        pool.pid,
-        currentAccount,
-        pool.farmAddress,
-      );
+      return ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress);
     });
     let repArray = await Promise.all(reqPromise);
     let retMap = {};
@@ -175,10 +182,7 @@ export default function Vault() {
         <div className="title">
           <div className="info">
             <p>Vault</p>
-            <p>
-              Supply single-assets as loans, earn bluechips and native token
-              reward!
-            </p>
+            <p>Supply single-assets as loans, earn bluechips and native token reward!</p>
           </div>
           <div className="info-right">
             <div>
@@ -187,7 +191,7 @@ export default function Vault() {
             </div>
             <div>
               <span>Average APY</span>
-              <span>{ToolUtil.formatPercentage(11)}</span>
+              <span>{ToolUtil.formatPercentage(averageApy)}</span>
             </div>
           </div>
         </div>
@@ -219,10 +223,7 @@ export default function Vault() {
                 <div>Earnings</div>
                 <div>{ToolUtil.formatPrice(currentUserEarned)}</div>
               </div>
-              <div className="data-item">
-                <div>Wallet Balance</div>
-                <div>{ToolUtil.formatPrice(currentWalletBalance)}</div>
-              </div>
+              <div className="data-item"></div>
             </div>
           </div>
         </div>
@@ -337,23 +338,15 @@ export default function Vault() {
                       <div className="tip-panel">
                         <div>
                           <span>Strategy</span>
-                          <span>
-                            {ToolUtil.formatPercentage(
-                              pool.poolApr + pool.reinvestmentApr,
-                            )}
-                          </span>
+                          <span>{ToolUtil.formatPercentage(pool.poolApr + pool.reinvestmentApr)}</span>
                         </div>
                         <div>
                           <span>Boost</span>
-                          <span>
-                            {ToolUtil.formatPercentage(pool.boostApr)}
-                          </span>
+                          <span>{ToolUtil.formatPercentage(pool.boostApr)}</span>
                         </div>
                         <div>
                           <span>Total Reward APY</span>
-                          <span>
-                            {ToolUtil.formatPercentage(pool.totalApr)}
-                          </span>
+                          <span>{ToolUtil.formatPercentage(pool.totalApr)}</span>
                         </div>
                       </div>
                     </div>

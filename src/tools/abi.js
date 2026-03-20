@@ -25,7 +25,8 @@ export const FARM_ABI = [
   "function withdraw(uint256 poolId, uint256 amount) payable",
   "function harvest(uint256 poolId) payable",
   "function pendingReward(uint256 poolId, address userAddr) view returns (uint256)",
-  "function getUserInfo(uint256 poolId, address user) view returns (uint256 staked, uint256 claimed, uint256 pending)",
+  "function pendingRewards(uint256 poolId_, address userAddr_) view returns (address[] tokens, uint256[] amounts)",
+  "function getUserInfo(uint256 poolId_, address user_) view returns (uint256 staked, address[] rewardTokens, uint256[] claimedAmounts, uint256[] pendingAmounts)",
   "function getPoolTVL(uint256 poolId) view returns (uint256 tvl)",
   "function getPoolTotalTvl() view returns (tuple(uint256 pid, address assets, uint256 tvl)[])",
 ];

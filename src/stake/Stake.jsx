@@ -31,22 +31,12 @@ export default function Stake() {
 
   let pool = GLOBAL_CONFIG.poolList[0];
 
-  let viewWalletAmount = parseFloat(
-      ethers.utils.formatUnits(walletAmount, pool.decimals),
-    ),
-    viewDepositAmount = parseFloat(
-      ethers.utils.formatUnits(depositAmount, pool.decimals),
-    ),
-    viewEarnedAmount = parseFloat(
-      ethers.utils.formatUnits(earnedAmount, pool.decimals),
-    ),
-    viewApproveAmount = parseFloat(
-      ethers.utils.formatUnits(approveAmount, pool.decimals),
-    );
+  let viewWalletAmount = parseFloat(ethers.utils.formatUnits(walletAmount, pool.decimals)),
+    viewDepositAmount = parseFloat(ethers.utils.formatUnits(depositAmount, pool.decimals)),
+    viewEarnedAmount = parseFloat(ethers.utils.formatUnits(earnedAmount, pool.decimals)),
+    viewApproveAmount = parseFloat(ethers.utils.formatUnits(approveAmount, pool.decimals));
 
-  let showApprove =
-    depositedInputValue !== "" &&
-    parseFloat(depositedInputValue) > viewApproveAmount;
+  let showApprove = depositedInputValue !== "" && parseFloat(depositedInputValue) > viewApproveAmount;
 
   async function loadUserDepositInfo(currentAccount) {
     if (ToolUtil.isAccountBlank(currentAccount)) {
@@ -54,16 +44,20 @@ export default function Stake() {
       setEarnedAmount(ZERO);
       return;
     }
-    let ret = await ContractUtil.getUserInfo(
-      pool.pid,
-      currentAccount,
-      pool.farmAddress,
-    );
-    if (ret === undefined) {
+    let userInfo = await ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress);
+    if (userInfo === undefined) {
       return;
     }
-    setDepositAmount(ret.staked);
-    setEarnedAmount(ret.pending);
+
+    let pendingAmount;
+    for (let i = 0; i < userInfo.rewardTokens.length; i++) {
+      if (userInfo.rewardTokens[i].toLowerCase() === pool.address.toLowerCase()) {
+        pendingAmount = userInfo.pendingAmounts[i];
+      }
+    }
+
+    setDepositAmount(userInfo.staked);
+    setEarnedAmount(pendingAmount);
   }
 
   async function loadUserWalletInfo(currentAccount) {
@@ -73,11 +67,7 @@ export default function Stake() {
       return;
     }
 
-    let ret = await ContractUtil.getTokenAllowance(
-      pool.address,
-      pool.farmAddress,
-      currentAccount,
-    );
+    let ret = await ContractUtil.getTokenAllowance(pool.address, pool.farmAddress, currentAccount);
     if (ret !== undefined) {
       setApproveAmount(ret);
     }
@@ -121,10 +111,7 @@ export default function Stake() {
     if (ToolUtil.isValueBlank(depositedInputValue)) {
       return;
     }
-    let inputAmount = ethers.utils.parseUnits(
-      depositedInputValue.toString(),
-      pool.decimals,
-    );
+    let inputAmount = ethers.utils.parseUnits(depositedInputValue.toString(), pool.decimals);
 
     if (inputAmount.gt(walletAmount)) {
       setDepositedInputValue(viewWalletAmount.toString());
@@ -133,13 +120,7 @@ export default function Stake() {
 
     try {
       loadingRef.current.show();
-      await ContractUtil.deposit(
-        pool.pid,
-        pool.address,
-        inputAmount,
-        pool.farmAddress,
-        provider,
-      );
+      await ContractUtil.deposit(pool.pid, pool.address, inputAmount, pool.farmAddress, provider);
       loadUserDepositInfo(currentAccount);
       loadUserWalletInfo(currentAccount);
       setDepositedInputValue("");
@@ -160,10 +141,7 @@ export default function Stake() {
       return;
     }
 
-    let amount = ethers.utils.parseUnits(
-      withdrawInputValue.toString(),
-      pool.decimals,
-    );
+    let amount = ethers.utils.parseUnits(withdrawInputValue.toString(), pool.decimals);
 
     if (amount.gt(depositAmount)) {
       setWithdrawInputValue(viewDepositAmount.toString());
@@ -209,19 +187,9 @@ export default function Stake() {
       value = "0" + value;
     }
     if (isDeposit) {
-      return ToolUtil.fixDecimal(
-        value,
-        fixedNum,
-        viewWalletAmount,
-        pool.decimals,
-      );
+      return ToolUtil.fixDecimal(value, fixedNum, viewWalletAmount, pool.decimals);
     } else {
-      return ToolUtil.fixDecimal(
-        value,
-        fixedNum,
-        viewDepositAmount,
-        pool.decimals,
-      );
+      return ToolUtil.fixDecimal(value, fixedNum, viewDepositAmount, pool.decimals);
     }
   }
 
@@ -273,10 +241,7 @@ export default function Stake() {
         <div className="stake-header">
           <div className="title">
             <p>Stake</p>
-            <p>
-              Stake your $xSX in the unique Mining pools and unlock the whopping
-              yield!
-            </p>
+            <p>Stake your $xSX in the unique Mining pools and unlock the whopping yield!</p>
           </div>
           <div className="isnstruction-panle">
             <div className="step">
@@ -284,14 +249,14 @@ export default function Stake() {
                 <span>Step1</span>
                 <img src={dottedImg} alt="" />
               </div>
-              <div>stake in vaults & earn $xSX</div>
+              <div>Stake in vaults & earn $xSX</div>
             </div>
             <div className="step">
               <div>
                 <span>Step2</span>
                 <img src={dottedImg} alt="" />
               </div>
-              <div>stake $xSX in the mining pools</div>
+              <div>Stake $xSX in the mining pools</div>
             </div>
             <div className="step">
               <div>
@@ -368,14 +333,7 @@ export default function Stake() {
                       </span>
                     </div>
                   </div>
-                  <div
-                    className={
-                      viewEarnedAmount > 0
-                        ? "claim-action active"
-                        : "claim-action"
-                    }
-                    onClick={handleClaim}
-                  >
+                  <div className={viewEarnedAmount > 0 ? "claim-action active" : "claim-action"} onClick={handleClaim}>
                     Claim
                   </div>
                 </div>
@@ -445,16 +403,10 @@ export default function Stake() {
                 <div className="action-button-panel">
                   {isDeposit ? (
                     <>
-                      <div
-                        className={showApprove ? "active" : ""}
-                        onClick={handleApprove}
-                      >
+                      <div className={showApprove ? "active" : ""} onClick={handleApprove}>
                         Approve
                       </div>
-                      <div
-                        className={!showApprove ? "active" : ""}
-                        onClick={handleDeposit}
-                      >
+                      <div className={!showApprove ? "active" : ""} onClick={handleDeposit}>
                         Deposit
                       </div>
                     </>
