@@ -4,6 +4,17 @@ set -e
 set -o pipefail 
 set -u
 
+printf "Please select environment uat or prd:"
+
+read -r  ENV_CHOICE
+
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+if [[ "${CURRENT_BRANCH}" != "${ENV_CHOICE}" ]];then
+    echo "❌ wrong target branch!!!"
+    exit 1
+fi
+
 
 CURRENT_ARCHIVE_DIR="$(pwd)/build"
 
@@ -17,6 +28,5 @@ rsync -avzP --delete --checksum "${CURRENT_ARCHIVE_DIR}/" "${REMOTE_HOST}:${REMO
 echo "=========2. execute remote deploy.sh=========="
 #-t 强制开启一个tty终端，回传输出信息
 ssh -t "${REMOTE_HOST}" "/var/project/spring_workspace/deploy.sh"
-
 
 echo "========= Finish =========="
