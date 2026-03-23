@@ -26,7 +26,7 @@ let PROJECT_INFO = {
     tokenName: "xPt",
   },
   farmAddress: "0x58876C78da68e5332b6cfCE43Aa698d4f6279620",
-  stakedAddress: "",
+  stakedAddress: "0xf2DdF8d26386D0d700013786AfE8b3d582AC0C8d",
 };
 
 let POOL_LIST_INFO = [

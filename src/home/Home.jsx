@@ -79,7 +79,7 @@ export default function Home() {
           <div>
             <div>Audited by</div>
             <div>
-              <img src="/assets/home/audit-logo.png" alt="" />
+              <img src="/assets/home/audit-logo.svg" alt="" />
               <span>Sheildify</span>
             </div>
           </div>
