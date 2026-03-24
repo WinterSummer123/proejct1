@@ -316,20 +316,20 @@ export default function Stake() {
                 <span>Step1</span>
                 <img src={dottedImg} alt="" />
               </div>
-              <div>Stake in vaults & earn $xSX</div>
+              <div>Stake in vaults & earn $xSX.</div>
             </div>
             <div className="step">
               <div>
                 <span>Step2</span>
                 <img src={dottedImg} alt="" />
               </div>
-              <div>Stake $xSX in the mining pools</div>
+              <div>Stake $xSX in the mining pools.</div>
             </div>
             <div className="step">
               <div>
                 <span>Step3</span>
               </div>
-              <div>Earn & enjoy the yield</div>
+              <div>Earn & enjoy the yield.</div>
             </div>
           </div>
         </div>

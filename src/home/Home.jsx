@@ -54,9 +54,12 @@ export default function Home() {
         <div className="main-box">
           <div className="left">
             <div>
-              Put Your <span>Crypto</span> to <span>Work Better</span>
+              Specialized <span>Yield Optimization</span> on Plasma
             </div>
-            <div>A micro-managed and the very first yield aggregator launched on Plasma.</div>
+            <div>
+              SpringX is a next-generation Plasma-native yield aggregator, utilizing battle-tested strategies to
+              generate sustainable passive yield.
+            </div>
             <div
               className="action-btn"
               onClick={() => {
@@ -80,7 +83,7 @@ export default function Home() {
             <div>Audited by</div>
             <div>
               <img src="/assets/home/audit-logo.svg" alt="" />
-              <span>Sheildify</span>
+              <span>shieldify</span>
             </div>
           </div>
         </div>
@@ -115,7 +118,7 @@ export default function Home() {
         <div className="features-content">
           <div className="left">
             <div className="summary">
-              <p>Seamless asset automation and aggregation</p>
+              <p>Seamless Asset Automation And Aggregation</p>
               <p>Deposit on Plasma via SpringX and unlock more benefits.</p>
             </div>
             <div className="feature-item feature-item0">
@@ -130,7 +133,7 @@ export default function Home() {
               </div>
             </div>
             <div className="feature-item feature-item1">
-              <div>User-centered</div>
+              <div>User-Centered</div>
               <div>
                 Users' experiences are prioritized. At SpringX, you are entitled to free withdrawal at any time and zero
                 performance fees charged. Your engagement in a vibrant and active community is cherished. Our Mods
@@ -160,8 +163,8 @@ export default function Home() {
         </div>
       </div>
       <div className="passion-box">
-        <p>Your passive asset will earn for you</p>
-        <p>Earn more, Earn easy</p>
+        <p>Your passive asset will earn for you.</p>
+        <p>Earn More, With Easy.</p>
         <p>
           SpringX maximizes the yield through efficient Auto-liquidity Management, seizing every earning opportunity on
           Plasma.
@@ -239,7 +242,7 @@ export default function Home() {
           <div className="summary">
             <p>How does Springx work</p>
             <p>Soar with SpringX in simple steps</p>
-            <p>Enjoy boosted yield with your stablecoins and bluechip assets</p>
+            <p>Enjoy boosted yield with your stablecoins and bluechip assets.</p>
           </div>
           <div className="step-item">
             <p>Step 1</p>
@@ -264,7 +267,7 @@ export default function Home() {
         </div>
       </div>
       <div className="media-box">
-        <p>Unlock the boosted yields with us</p>
+        <p>Unlock the boosted yield with us</p>
         <p>
           SpringX optimizes the liquidity profitability supported by layered structures, ensuring the ultimate earning
           experience on Plasma.

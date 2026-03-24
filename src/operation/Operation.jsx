@@ -507,6 +507,7 @@ export default function Operation() {
               </div>
               <div className={introductionIndex === 2 ? "data-wrapper active" : "data-wrapper"}>
                 <div className="data-row">
+                  <p style={{ marginBottom: 20 }}>Risk Level: Minimum Risk</p>
                   <p>Low-Complexity Strategy</p>
                   <div>
                     This vault employs a streamlined, elegantly simple strategy with minimal moving components, ensuring

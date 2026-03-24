@@ -182,7 +182,7 @@ export default function Vault() {
         <div className="title">
           <div className="info">
             <p>Vault</p>
-            <p>Supply single-assets as loans, earn bluechips and native token reward!</p>
+            <p>Supply single assets as loans and earn multi-layer incentives!</p>
           </div>
           <div className="info-right">
             <div>
