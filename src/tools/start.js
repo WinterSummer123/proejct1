@@ -2,6 +2,7 @@ import { ethers } from "ethers";
 import globalConfig from "../globalConfig";
 import ContractUtil from "./ContractUtil";
 import ValueUtil from "./ValueUtil";
+import GLOBAL_CONFIG from "../globalConfig";
 
 export default class Starter {
   static async start() {
@@ -23,8 +24,11 @@ export default class Starter {
       totalTvl += item.tvl;
     });
 
+    let stakedList = await this.initializeStakedList(globalConfig.stakedList, priceInfo, totalTvl);
+
     return {
       poolList,
+      stakedList,
       projectInfo: {
         totalTvl,
       },
@@ -53,6 +57,43 @@ export default class Starter {
       pools = this._processApyInfo(pools);
       processedPools.push(...pools);
     }
+    return processedPools;
+  }
+
+  static async initializeStakedList(configPools, priceInfo, farmTotalTvl) {
+    let farmAddressSet = new Set();
+    configPools.forEach((item) => {
+      farmAddressSet.add(item.farmAddress);
+    });
+    let processedPools = [];
+    for (const farmAddress of farmAddressSet) {
+      let poolTvls = await ContractUtil.getPoolTotalTvl(farmAddress);
+
+      let poolTvlMap = {};
+      poolTvls.forEach((element) => {
+        poolTvlMap[element.pid.toNumber()] = element;
+      });
+      let pools = configPools.filter((item) => item.farmAddress === farmAddress);
+
+      pools.forEach((pool) => {
+        let poolTvl = poolTvlMap[pool.pid];
+        if (poolTvl === undefined) {
+          return;
+        }
+        let tvlAmount = parseFloat(ethers.utils.formatUnits(poolTvl.tvl, GLOBAL_CONFIG.pointTokenInfo.decimals));
+        pool.tvl = tvlAmount;
+      });
+
+      processedPools.push(...pools);
+    }
+
+    let totalRewards = 10 * processedPools.length * 365;
+    let apy = farmTotalTvl === 0 ? 0 : (totalRewards / farmTotalTvl) * 100;
+
+    processedPools.forEach((pool) => {
+      pool.apy = apy;
+    });
+
     return processedPools;
   }
 

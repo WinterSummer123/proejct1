@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./stake.scss";
 import dottedImg from "./img/dotted.svg";
 import Header from "../componet/header/Header";
@@ -11,14 +11,53 @@ import { useConnectorContext } from "../componet/Connector/useProviderContext";
 import Loading from "../componet/loading/Loading";
 import Tip from "../componet/Tip/Tip";
 import ConnectorPanel from "../componet/Connector/ConnectorPanel";
+import { useProjectContext } from "../componet/ProjectProvider";
+
+function disposePools(originPools, userDepositInfo) {
+  let totalDeposit = 0,
+    totalEarned = 0;
+  let pools = originPools.map((pool) => {
+    let userInfo = userDepositInfo[pool.id];
+
+    if (userInfo === undefined) {
+      return {
+        ...pool,
+        youDepositedAmount: 0,
+        unclaimedYieldAmount: 0,
+      };
+    }
+    let depositedAmount = parseFloat(ethers.utils.formatUnits(userInfo.staked, GLOBAL_CONFIG.pointTokenInfo.decimals));
+    let pendingAmount;
+    for (let i = 0; i < userInfo.rewardTokens.length; i++) {
+      if (userInfo.rewardTokens[i].toLowerCase() === pool.address.toLowerCase()) {
+        pendingAmount = userInfo.pendingAmounts[i];
+        break;
+      }
+    }
+    let earnedAmount = parseFloat(ethers.utils.formatUnits(pendingAmount, pool.decimals));
+
+    let earned = earnedAmount * pool.price;
+
+    return {
+      ...pool,
+      youDeposited: userInfo.staked,
+      youDepositedAmount: depositedAmount,
+      unclaimedYield: earned,
+      unclaimedYieldAmount: earnedAmount,
+    };
+  });
+  return {
+    pools,
+  };
+}
 
 const ZERO = ethers.constants.Zero;
 export default function Stake() {
   const [walletAmount, setWalletAmount] = useState(ZERO);
-  const [depositAmount, setDepositAmount] = useState(ZERO);
   const [approveAmount, setApproveAmount] = useState(ZERO);
-  const [earnedAmount, setEarnedAmount] = useState(ZERO);
   const [showConnector, setShowConnector] = useState(false);
+  const [userDepositInfo, setUserDepositInfo] = useState({});
+  const [currentPoolIndex, setCurrentPoolIndex] = useState(0);
 
   const [depositedInputValue, setDepositedInputValue] = useState("");
   const [withdrawInputValue, setWithdrawInputValue] = useState("");
@@ -29,35 +68,54 @@ export default function Stake() {
   const tipRef = useRef(null);
   const interRef = useRef(null);
 
-  let pool = GLOBAL_CONFIG.poolList[0];
+  const project = useProjectContext();
 
-  let viewWalletAmount = parseFloat(ethers.utils.formatUnits(walletAmount, pool.decimals)),
-    viewDepositAmount = parseFloat(ethers.utils.formatUnits(depositAmount, pool.decimals)),
-    viewEarnedAmount = parseFloat(ethers.utils.formatUnits(earnedAmount, pool.decimals)),
-    viewApproveAmount = parseFloat(ethers.utils.formatUnits(approveAmount, pool.decimals));
+  let pools = GLOBAL_CONFIG.stakedList;
+  if (project.loaded) {
+    pools = [...project.stakedList];
+  }
+
+  let ret = disposePools(pools, userDepositInfo);
+  pools = ret.pools;
+
+  let pool = pools[currentPoolIndex];
+
+  let decimals = GLOBAL_CONFIG.pointTokenInfo.decimals;
+
+  let viewWalletAmount = parseFloat(ethers.utils.formatUnits(walletAmount, decimals)),
+    viewDepositAmount = pool.youDepositedAmount,
+    viewEarnedAmount = pool.unclaimedYieldAmount,
+    viewApproveAmount = parseFloat(ethers.utils.formatUnits(approveAmount, decimals));
 
   let showApprove = depositedInputValue !== "" && parseFloat(depositedInputValue) > viewApproveAmount;
 
-  async function loadUserDepositInfo(currentAccount) {
+  useEffect(() => {
+    loadUserInfo(currentAccount);
+    loadUserWalletInfo(currentAccount);
+    interRef.current = setInterval(() => {
+      loadUserInfo(currentAccount);
+    }, 20 * 1000);
+
+    return () => {
+      clearInterval(interRef.current);
+    };
+  }, [currentAccount]);
+
+  async function loadUserInfo(currentAccount) {
     if (ToolUtil.isAccountBlank(currentAccount)) {
-      setDepositAmount(ZERO);
-      setEarnedAmount(ZERO);
-      return;
-    }
-    let userInfo = await ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress);
-    if (userInfo === undefined) {
+      setUserDepositInfo({});
       return;
     }
 
-    let pendingAmount;
-    for (let i = 0; i < userInfo.rewardTokens.length; i++) {
-      if (userInfo.rewardTokens[i].toLowerCase() === pool.address.toLowerCase()) {
-        pendingAmount = userInfo.pendingAmounts[i];
-      }
+    let reqPromise = pools.map((pool) => {
+      return ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress);
+    });
+    let repArray = await Promise.all(reqPromise);
+    let retMap = {};
+    for (let index = 0; index < pools.length; index++) {
+      retMap[pools[index].id] = repArray[index];
     }
-
-    setDepositAmount(userInfo.staked);
-    setEarnedAmount(pendingAmount);
+    setUserDepositInfo(retMap);
   }
 
   async function loadUserWalletInfo(currentAccount) {
@@ -67,12 +125,16 @@ export default function Stake() {
       return;
     }
 
-    let ret = await ContractUtil.getTokenAllowance(pool.address, pool.farmAddress, currentAccount);
+    let ret = await ContractUtil.getTokenAllowance(
+      GLOBAL_CONFIG.pointTokenInfo.address,
+      pool.farmAddress,
+      currentAccount,
+    );
     if (ret !== undefined) {
       setApproveAmount(ret);
     }
 
-    ret = await ContractUtil.getTokenBalance(currentAccount, pool.address);
+    ret = await ContractUtil.getTokenBalance(currentAccount, GLOBAL_CONFIG.pointTokenInfo.address);
     if (ret !== undefined) {
       setWalletAmount(ret);
     }
@@ -92,7 +154,7 @@ export default function Stake() {
 
     try {
       loadingRef.current.show();
-      await ContractUtil.approveToken(pool.address, pool.farmAddress, provider);
+      await ContractUtil.approveToken(GLOBAL_CONFIG.pointTokenInfo.address, pool.farmAddress, provider);
       loadUserWalletInfo(currentAccount);
     } catch (error) {
       tipRef.current.tip(error.reason || error.message);
@@ -111,17 +173,22 @@ export default function Stake() {
     if (ToolUtil.isValueBlank(depositedInputValue)) {
       return;
     }
-    let inputAmount = ethers.utils.parseUnits(depositedInputValue.toString(), pool.decimals);
+    let inputAmount = ethers.utils.parseUnits(depositedInputValue.toString(), GLOBAL_CONFIG.pointTokenInfo.decimals);
 
     if (inputAmount.gt(walletAmount)) {
       setDepositedInputValue(viewWalletAmount.toString());
       inputAmount = walletAmount;
     }
-
     try {
       loadingRef.current.show();
-      await ContractUtil.deposit(pool.pid, pool.address, inputAmount, pool.farmAddress, provider);
-      loadUserDepositInfo(currentAccount);
+      await ContractUtil.deposit(
+        pool.pid,
+        GLOBAL_CONFIG.pointTokenInfo.address,
+        inputAmount,
+        pool.farmAddress,
+        provider,
+      );
+      loadUserInfo(currentAccount);
       loadUserWalletInfo(currentAccount);
       setDepositedInputValue("");
     } catch (error) {
@@ -141,17 +208,17 @@ export default function Stake() {
       return;
     }
 
-    let amount = ethers.utils.parseUnits(withdrawInputValue.toString(), pool.decimals);
+    let amount = ethers.utils.parseUnits(withdrawInputValue.toString(), GLOBAL_CONFIG.pointTokenInfo.decimals);
 
-    if (amount.gt(depositAmount)) {
+    if (amount.gt(pool.youDeposited)) {
       setWithdrawInputValue(viewDepositAmount.toString());
-      amount = depositAmount;
+      amount = pool.youDeposited;
     }
 
     try {
       loadingRef.current.show();
       await ContractUtil.withdraw(pool.pid, amount, pool.farmAddress, provider);
-      loadUserDepositInfo(currentAccount);
+      loadUserInfo(currentAccount);
       loadUserWalletInfo(currentAccount);
       setWithdrawInputValue("");
     } catch (error) {
@@ -172,7 +239,7 @@ export default function Stake() {
     try {
       loadingRef.current.show();
       await ContractUtil.harvest(pool.pid, pool.farmAddress, provider);
-      loadUserDepositInfo(currentAccount);
+      loadUserInfo(currentAccount);
     } catch (error) {
       console.log(error);
       tipRef.current.tip(error.reason || error.message);
@@ -187,9 +254,9 @@ export default function Stake() {
       value = "0" + value;
     }
     if (isDeposit) {
-      return ToolUtil.fixDecimal(value, fixedNum, viewWalletAmount, pool.decimals);
+      return ToolUtil.fixDecimal(value, fixedNum, viewWalletAmount, GLOBAL_CONFIG.pointTokenInfo.decimals);
     } else {
-      return ToolUtil.fixDecimal(value, fixedNum, viewDepositAmount, pool.decimals);
+      return ToolUtil.fixDecimal(value, fixedNum, viewDepositAmount, GLOBAL_CONFIG.pointTokenInfo.decimals);
     }
   }
 
@@ -271,43 +338,33 @@ export default function Stake() {
           <div>
             <div className="pool-list">
               <div className="list-header">
-                <div>Token</div>
+                <div>Reward Token</div>
                 <div>Total Staked</div>
-                <div>Daily Emission</div>
+                <div>APR</div>
                 <div>Your Staked</div>
                 <div>Yield</div>
               </div>
               <div className="list-body">
-                <div className="pool-item">
-                  <div className="item-icon" data-name="Token">
-                    <img src="/assets/coins/usdt0.svg" alt="" />
-                    <span>USDT0</span>
-                  </div>
-                  <div data-name="Total Staked">0.00</div>
-                  <div data-name="Daily Emission">$10</div>
-                  <div data-name="Your Staked">0.00</div>
-                  <div data-name="Yield">$0.33</div>
-                </div>
-                <div className="pool-item">
-                  <div className="item-icon" data-name="Token">
-                    <img src="/assets/coins/usde.svg" alt="" />
-                    <span>USDe</span>
-                  </div>
-                  <div data-name="Total Staked">0.00</div>
-                  <div data-name="Daily Emission">$10</div>
-                  <div data-name="Your Staked">0.00</div>
-                  <div data-name="Yield">$0.33</div>
-                </div>
-                <div className="pool-item">
-                  <div className="item-icon" data-name="Token">
-                    <img src="/assets/coins/weth.svg" alt="" />
-                    <span>WETH</span>
-                  </div>
-                  <div data-name="Total Staked">0.00</div>
-                  <div data-name="Daily Emission">$10</div>
-                  <div data-name="Your Staked">0.00</div>
-                  <div data-name="Yield">$0.33</div>
-                </div>
+                {pools.map((pool, index) => {
+                  return (
+                    <div
+                      className={currentPoolIndex === index ? "pool-item active" : "pool-item"}
+                      key={index}
+                      onClick={() => {
+                        setCurrentPoolIndex(index);
+                      }}
+                    >
+                      <div className="item-icon" data-name="Token">
+                        <img src={pool.logo} alt="" />
+                        <span>{pool.tokenName}</span>
+                      </div>
+                      <div data-name="Total Staked">{ToolUtil.formatNumber(pool.tvl, 6)}</div>
+                      <div data-name="APR">{ToolUtil.formatPercentage(pool.apy)}</div>
+                      <div data-name="Your Staked">{ToolUtil.formatNumber(pool.youDepositedAmount, 6)}</div>
+                      <div data-name="Yield">{ToolUtil.formatPrice(pool.unclaimedYield)}</div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
             <div className="pool-operation">
@@ -315,8 +372,12 @@ export default function Stake() {
                 <div className="left">
                   <div>Balance</div>
                   <div className="icon-info">
-                    <img src={pool.logo} alt="" />
-                    <span>{ToolUtil.formatNumber(viewWalletAmount, 4)}</span>
+                    <img src={GLOBAL_CONFIG.pointTokenInfo.logo} alt="" />
+                    <span>
+                      {isDeposit
+                        ? ToolUtil.formatNumber(viewWalletAmount, 4)
+                        : ToolUtil.formatNumber(viewDepositAmount, 4)}
+                    </span>
                   </div>
                 </div>
                 <div className="right">
@@ -359,7 +420,7 @@ export default function Stake() {
                 </div>
                 <div className="input-wrapper">
                   <div className="left">
-                    <img src={pool.logo} alt="" />
+                    <img src={GLOBAL_CONFIG.pointTokenInfo.logo} alt="" />
                     {isDeposit ? (
                       <input
                         key="deposit"

@@ -118,7 +118,8 @@
             background: #161f1d;
             align-items: center;
             cursor: pointer;
-            &:hover {
+            &:hover,
+            &.active {
               border: 1px solid #6cffd0;
               background: #161f1d;
             }

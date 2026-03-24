@@ -24,9 +24,11 @@ let PROJECT_INFO = {
   pointTokenInfo: {
     address: "0x2301122c9498788d31fC3D72c4213cECe755CE2b",
     tokenName: "xPt",
+    logo: "/assets/coins/point.svg",
+    decimals: 18,
   },
   farmAddress: "0x58876C78da68e5332b6cfCE43Aa698d4f6279620",
-  stakedAddress: "0xf2DdF8d26386D0d700013786AfE8b3d582AC0C8d",
+  stakedAddress: "0xFD7e6FcEf3c00fF6C1460DC555447F7B1842B8f2",
 };
 
 let POOL_LIST_INFO = [
@@ -205,8 +207,18 @@ let STAKED_LIST_INFO = [
     address: "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
     farmAddress: PROJECT_INFO.stakedAddress,
     decimals: 6,
+    rewardTokenInfos: [
+      {
+        tokenName: "USDT0",
+        tokenAddress: "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+        tokenDecimals: 6,
+        img: "/assets/token/usdt0.svg",
+        price: 1,
+      },
+    ],
     dailyEmission: 10,
     price: 1,
+    apy: 0,
     tvl: 0,
     youDeposited: 0,
     unclaimedYield: 0,
@@ -219,8 +231,18 @@ let STAKED_LIST_INFO = [
     address: "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
     farmAddress: PROJECT_INFO.stakedAddress,
     decimals: 18,
+    rewardTokenInfos: [
+      {
+        tokenName: "USDe",
+        tokenAddress: "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+        tokenDecimals: 18,
+        img: "/assets/token/usde.svg",
+        price: 1,
+      },
+    ],
     dailyEmission: 10,
     price: 1,
+    apy: 0,
     tvl: 0,
     youDeposited: 0,
     unclaimedYield: 0,
@@ -233,8 +255,18 @@ let STAKED_LIST_INFO = [
     address: "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",
     farmAddress: PROJECT_INFO.stakedAddress,
     decimals: 18,
+    rewardTokenInfos: [
+      {
+        tokenName: "WETH",
+        tokenAddress: "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",
+        tokenDecimals: 18,
+        img: "/assets/token/weth.png",
+        price: 0,
+      },
+    ],
     dailyEmission: 10,
     price: 1,
+    apy: 0,
     tvl: 0,
     youDeposited: 0,
     unclaimedYield: 0,
