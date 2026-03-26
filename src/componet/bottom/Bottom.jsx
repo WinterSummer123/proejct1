@@ -3,12 +3,7 @@ import React from "react";
 import "./bottom.scss";
 import { useLocation, useNavigate } from "react-router-dom";
 import ToolUtil from "../../tools/Tool";
-import {
-  DISCORD_LINK,
-  MEDIUM_LINK,
-  TG_LINK,
-  TWITTER_LINK,
-} from "../../globalConfig";
+import { DISCORD_LINK, DOCS_LINK, MEDIUM_LINK, TG_LINK, TWITTER_LINK } from "../../globalConfig";
 
 export default function Bottom() {
   const nav = useNavigate();
@@ -46,12 +41,7 @@ export default function Bottom() {
           >
             Vault
           </span>
-          <span
-            className={pathname.toLowerCase() === "/farm" ? "active" : ""}
-            onClick={() => {
-              nav("/Farm");
-            }}
-          >
+          <span style={{ cursor: "not-allowed" }} onClick={() => {}}>
             Farm
           </span>
           <span
@@ -62,7 +52,13 @@ export default function Bottom() {
           >
             Stake
           </span>
-          <span>Docs</span>
+          <span
+            onClick={() => {
+              onMediaClick(DOCS_LINK);
+            }}
+          >
+            Docs
+          </span>
         </div>
         <div className="mobile-media-box">
           <div
@@ -78,20 +74,6 @@ export default function Bottom() {
             }}
           >
             <img src="/assets/media/discord.png" alt="" />
-          </div>
-          <div
-            onClick={() => {
-              onMediaClick(TG_LINK);
-            }}
-          >
-            <img src="/assets/media/telegram.png" alt="" />
-          </div>
-          <div
-            onClick={() => {
-              onMediaClick(MEDIUM_LINK);
-            }}
-          >
-            <img src="/assets/media/medium.png" alt="" />
           </div>
         </div>
       </div>

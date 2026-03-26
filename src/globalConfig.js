@@ -2,10 +2,9 @@ import strategyMap from "./tools/strategy";
 
 export const PRICE_API = "";
 
-export const TG_LINK = "https://t.me/+ep1AGs1swvE5MmQ1";
-export const MEDIUM_LINK = "https://medium.com/@theofficialspringx";
-export const DISCORD_LINK = "https://discord.gg/q4mg7yk6";
-export const TWITTER_LINK = "https://x.com/SpringX_org";
+export const DISCORD_LINK = "https://discord.gg/ysKYC5rs";
+export const TWITTER_LINK = "https://x.com/SpringX_Finance";
+export const DOCS_LINK = "https://springx.gitbook.io/springx-docs";
 
 let PROJECT_INFO = {
   chainId: "0x2611",

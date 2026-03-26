@@ -6,7 +6,7 @@ import Bottom from "../componet/bottom/Bottom";
 import { useNavigate } from "react-router-dom";
 import { useProjectContext } from "../componet/ProjectProvider";
 import GLOBAL_CONFIG from "../globalConfig";
-import { DISCORD_LINK, MEDIUM_LINK, TG_LINK, TWITTER_LINK } from "../globalConfig";
+import { DISCORD_LINK, TWITTER_LINK } from "../globalConfig";
 import ToolUtil from "../tools/Tool";
 
 export default function Home() {
@@ -286,20 +286,6 @@ export default function Home() {
             }}
           >
             <img src="/assets/media/discord.png" alt="" />
-          </div>
-          <div
-            onClick={() => {
-              onMediaClick(TG_LINK);
-            }}
-          >
-            <img src="/assets/media/telegram.png" alt="" />
-          </div>
-          <div
-            onClick={() => {
-              onMediaClick(MEDIUM_LINK);
-            }}
-          >
-            <img src="/assets/media/medium.png" alt="" />
           </div>
         </div>
       </div>

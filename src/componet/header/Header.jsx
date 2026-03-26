@@ -7,6 +7,7 @@ import closeImg from "./close.svg";
 import ConnectorPanel from "../Connector/ConnectorPanel";
 import { useConnectorContext } from "../Connector/useProviderContext";
 import ToolUtil from "../../tools/Tool";
+import { DOCS_LINK } from "../../globalConfig";
 
 export default function Header() {
   const [showConnector, setShowConnector] = useState(false);
@@ -25,9 +26,7 @@ export default function Header() {
         <div className="nav-info">
           <div className="nav-wrapper">
             <span
-              className={
-                pathname === "/" || pathname === "/Home" ? "active" : ""
-              }
+              className={pathname === "/" || pathname === "/Home" ? "active" : ""}
               onClick={() => {
                 nav("/Home");
               }}
@@ -35,36 +34,31 @@ export default function Header() {
               Home
             </span>
             <span
-              className={
-                pathname.toLowerCase().startsWith("/vault") ? "active" : ""
-              }
+              className={pathname.toLowerCase().startsWith("/vault") ? "active" : ""}
               onClick={() => {
                 nav("/Vault");
               }}
             >
               Vault
             </span>
-            <span
-              className={
-                pathname.toLowerCase().startsWith("/farm") ? "active" : ""
-              }
-              onClick={() => {
-                nav("/Farm");
-              }}
-            >
+            <span style={{ cursor: "not-allowed" }} onClick={() => {}}>
               Farm
             </span>
             <span
-              className={
-                pathname.toLowerCase().startsWith("/stake") ? "active" : ""
-              }
+              className={pathname.toLowerCase().startsWith("/stake") ? "active" : ""}
               onClick={() => {
                 nav("/Stake");
               }}
             >
               Stake
             </span>
-            <span>Docs</span>
+            <span
+              onClick={() => {
+                window.open(DOCS_LINK, "_open");
+              }}
+            >
+              Docs
+            </span>
           </div>
           {pathname === "/Home" || pathname === "/" ? (
             <div
@@ -87,11 +81,7 @@ export default function Header() {
                   Connect Wallet
                 </div>
               ) : (
-                <div className="action-button">
-                  {currentAccount.slice(0, 6) +
-                    "..." +
-                    currentAccount.slice(-5)}
-                </div>
+                <div className="action-button">{currentAccount.slice(0, 6) + "..." + currentAccount.slice(-5)}</div>
               )}
             </>
           )}
@@ -118,11 +108,7 @@ export default function Header() {
             </div>
             <div className="mobile-nav-list">
               <div
-                className={
-                  pathname === "/" || pathname.toLowerCase() === "/home"
-                    ? "active"
-                    : ""
-                }
+                className={pathname === "/" || pathname.toLowerCase() === "/home" ? "active" : ""}
                 onClick={() => {
                   nav("/Home");
                 }}
@@ -130,29 +116,18 @@ export default function Header() {
                 Home
               </div>
               <div
-                className={
-                  pathname.toLowerCase().startsWith("/vault") ? "active" : ""
-                }
+                className={pathname.toLowerCase().startsWith("/vault") ? "active" : ""}
                 onClick={() => {
                   nav("/Vault");
                 }}
               >
                 Vault
               </div>
-              <div
-                className={
-                  pathname.toLowerCase().startsWith("/farm") ? "active" : ""
-                }
-                onClick={() => {
-                  nav("/Farm");
-                }}
-              >
+              <div className={pathname.toLowerCase().startsWith("/farm") ? "active" : ""} onClick={() => {}}>
                 Farm
               </div>
               <div
-                className={
-                  pathname.toLowerCase().startsWith("/stake") ? "active" : ""
-                }
+                className={pathname.toLowerCase().startsWith("/stake") ? "active" : ""}
                 onClick={() => {
                   nav("/Stake");
                 }}
@@ -171,9 +146,7 @@ export default function Header() {
                 Connect Wallet
               </div>
             ) : (
-              <div className="action-button">
-                {currentAccount.slice(0, 6) + "..." + currentAccount.slice(-5)}
-              </div>
+              <div className="action-button">{currentAccount.slice(0, 6) + "..." + currentAccount.slice(-5)}</div>
             )}
           </div>
         )}
