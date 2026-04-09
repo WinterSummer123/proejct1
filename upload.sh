@@ -18,7 +18,7 @@ fi
 
 CURRENT_ARCHIVE_DIR="$(pwd)/build"
 
-REMOTE_HOST="test_jumper"
+REMOTE_HOST="prd_jumper"
 REMOTE_PROJECT_DIR="/var/project/spring_workspace"
 
 echo "=========1. send build =========="

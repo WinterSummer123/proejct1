@@ -7,7 +7,7 @@ set -u
 TIME=$(date +"%Y%m%d_%H%M%S")
 INCOMING_DIR="/var/project/spring_workspace/build"
 
-REMOTE_HOST="test_web"
+REMOTE_HOST="prd_spring"
 REMOTE_WWWW_BASE="/var/www/html"
 REMOTE_RELEASE_BASE="/var/www/releases"
 REMOTE_RELEASE_TARGET_DIR="/var/www/releases/${TIME}"

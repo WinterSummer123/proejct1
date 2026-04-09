@@ -2,7 +2,7 @@
 set -euo pipefail
 
 
-REMOTE_HOST="test_web"
+REMOTE_HOST="prd_spring"
 REMOTE_RELEASE_BASE="/var/www/releases"
 REMOTE_WWWW_BASE="/var/www/html"
 
