@@ -137,7 +137,7 @@ export default function Operation() {
 
         series: [
           {
-            name: "BTC series Price",
+            name: `${pool.tokenName || ""} Series Price`,
             data: data,
           },
         ],
