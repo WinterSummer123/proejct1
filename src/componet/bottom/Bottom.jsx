@@ -41,17 +41,20 @@ export default function Bottom() {
           >
             Vault
           </span>
-          <span style={{ cursor: "not-allowed" }} onClick={() => {}}>
+          <span style={{ cursor: "not-allowed", color: "rgba(255,255,255,0.5)" }} onClick={() => {}}>
             Farm
           </span>
-          <span
+          <span style={{ cursor: "not-allowed", color: "rgba(255,255,255,0.5)" }} onClick={() => {}}>
+            Stake
+          </span>
+          {/* <span
             className={pathname.toLowerCase() === "/stake" ? "active" : ""}
             onClick={() => {
               nav("/Stake");
             }}
           >
             Stake
-          </span>
+          </span> */}
           <span
             onClick={() => {
               onMediaClick(DOCS_LINK);

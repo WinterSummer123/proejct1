@@ -193,7 +193,7 @@ export default function Home() {
                 </div>
                 <div>
                   <span>APR up to</span>
-                  <span>{ToolUtil.formatPercentage(item.boostApr)}</span>
+                  <span>{ToolUtil.formatPercentage(item.poolApr + item.boostApr + item.reinvestmentApr)}</span>
                 </div>
                 <div>
                   <p>Earn trading fees + Harvest rewards</p>
@@ -223,7 +223,7 @@ export default function Home() {
                 </div>
                 <div>
                   <span>APR up to</span>
-                  <span>{ToolUtil.formatPercentage(item.boostApr)}</span>
+                  <span>{ToolUtil.formatPercentage(item.poolApr + item.boostApr + item.reinvestmentApr)}</span>
                 </div>
                 <div>
                   <p>Earn trading fees + Harvest rewards</p>
