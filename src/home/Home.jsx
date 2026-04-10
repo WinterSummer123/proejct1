@@ -79,7 +79,13 @@ export default function Home() {
               <span>{viewTvl}</span>
             </div>
           </div>
-          <div>
+          <div
+            onClick={() => {
+              onMediaClick(
+                "https://github.com/shieldify-security/audits-portfolio/blob/main/reports/SpringX-Security-Review.pdf",
+              );
+            }}
+          >
             <div>Audited by</div>
             <div>
               <img src="/assets/home/audit-logo.svg" alt="" />
