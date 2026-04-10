@@ -4,7 +4,7 @@ export const PRICE_API = "";
 
 export const DISCORD_LINK = "https://discord.gg/ysKYC5rs";
 export const TWITTER_LINK = "https://x.com/SpringX_Finance";
-export const DOCS_LINK = "https://springx.gitbook.io/springx-docs";
+export const DOCS_LINK = "https://github.com/TheOfficialSpringX/Whitepaper/blob/main/SpringX%20Whitepaper.pdf";
 
 let PROJECT_INFO = {
   chainId: "0x2611",
@@ -66,7 +66,7 @@ let POOL_LIST_INFO = [
     price: 1,
     tvl: 0,
     tvlAmount: 0,
-    poolApr: 8,
+    poolApr: 8.17,
     reinvestmentApr: 0,
     boostApr: 20,
     youDeposited: 0,
@@ -107,7 +107,7 @@ let POOL_LIST_INFO = [
     price: 1,
     tvl: 0,
     tvlAmount: 0,
-    poolApr: 3,
+    poolApr: 2.92,
     reinvestmentApr: 0,
     boostApr: 20,
     youDeposited: 0,
@@ -148,7 +148,7 @@ let POOL_LIST_INFO = [
     price: 1,
     tvl: 0,
     tvlAmount: 0,
-    poolApr: 5,
+    poolApr: 4.64,
     reinvestmentApr: 0,
     boostApr: 20,
     youDeposited: 0,
@@ -189,7 +189,7 @@ let POOL_LIST_INFO = [
     price: 0,
     tvl: 0,
     tvlAmount: 0,
-    poolApr: 6,
+    poolApr: 6.78,
     reinvestmentApr: 0,
     boostApr: 20,
     youDeposited: 0,
