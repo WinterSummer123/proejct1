@@ -4,12 +4,7 @@ import ContractUtil from "./ContractUtil";
 import ToolUtil from "./Tool";
 import { ethers } from "ethers";
 
-const COINGECKO_IDS = [
-  "usdt0",
-  "ethena-usde",
-  "USDai",
-  "stargate-bridged-weth",
-];
+const COINGECKO_IDS = ["usdt0", "ethena-usde", "USDai", "stargate-bridged-weth"];
 
 const COINGECKO_IDS_TO_TOKEN_NAME = {
   ethereum: ["ETH", "WETH"],
@@ -83,10 +78,7 @@ export default class ValueUtil {
       return undefined;
     }
 
-    let lpPrice = await this.calculateLpPrice(
-      [...globalConfig.poolList],
-      basePrice,
-    );
+    let lpPrice = await this.calculateLpPrice([...globalConfig.poolList], basePrice);
 
     let priceInfo = {
       ...basePrice,
@@ -167,12 +159,7 @@ export default class ValueUtil {
         let totalSupply = subRetInfos[j * 2];
         let reserves = subRetInfos[j * 2 + 1];
         let lpToken = subInfos[j];
-        let price = this._calculateLpPrice(
-          totalSupply,
-          reserves,
-          lpToken,
-          singleTokenPrice,
-        );
+        let price = this._calculateLpPrice(totalSupply, reserves, lpToken, singleTokenPrice);
         priceInfos[lpToken.tokenName.toUpperCase()] = price;
       }
     }
