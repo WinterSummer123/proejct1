@@ -4,7 +4,7 @@ export const PRICE_API = "";
 
 export const DISCORD_LINK = "https://discord.gg/ysKYC5rs";
 export const TWITTER_LINK = "https://x.com/SpringX_Finance";
-export const DOCS_LINK = "https://springx.gitbook.io/springx-docs";
+export const DOCS_LINK = "https://github.com/TheOfficialSpringX/Whitepaper/blob/main/SpringX%20Whitepaper.pdf";
 
 let PROJECT_INFO = {
   chainId: "0x2611",
@@ -27,7 +27,7 @@ let PROJECT_INFO = {
     decimals: 18,
   },
   farmAddress: "0xafF15Ca201C08F05f65d4d0A9d9C368C8356f796",
-  stakedAddress: "0xFD7e6FcEf3c00fF6C1460DC555447F7B1842B8f2",
+  stakedAddress: "",
 };
 
 let POOL_LIST_INFO = [

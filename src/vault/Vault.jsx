@@ -221,7 +221,13 @@ export default function Vault() {
               </div>
               <div className="data-item">
                 <div>Earnings</div>
-                <div>{ToolUtil.formatPrice(currentUserEarned)}</div>
+                <div>
+                  {currentUserEarned < 0.01
+                    ? currentUserEarned === 0
+                      ? "$0"
+                      : "<$0.01"
+                    : ToolUtil.formatPrice(currentUserEarned)}
+                </div>
               </div>
               <div className="data-item"></div>
             </div>

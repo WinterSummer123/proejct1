@@ -27,7 +27,7 @@ let PROJECT_INFO = {
     decimals: 18,
   },
   farmAddress: "0xafF15Ca201C08F05f65d4d0A9d9C368C8356f796",
-  stakedAddress: "0xFD7e6FcEf3c00fF6C1460DC555447F7B1842B8f2",
+  stakedAddress: "",
 };
 
 let POOL_LIST_INFO = [
