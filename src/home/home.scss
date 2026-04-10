@@ -105,6 +105,9 @@
         border: 1px solid rgba(108, 255, 208, 0.16);
         background: #161f1d;
         padding: 24px;
+        &:last-of-type {
+          cursor: pointer;
+        }
         @media screen and (max-width: 1024px) {
           height: 1rem;
           border-radius: 0.12rem;
