@@ -21,6 +21,9 @@ CURRENT_ARCHIVE_DIR="$(pwd)/build"
 REMOTE_HOST="test_jumper"
 REMOTE_PROJECT_DIR="/var/project/spring_workspace"
 
+echo "=========0. run build =========="
+npm run build
+
 echo "=========1. send build =========="
 
 rsync -avzP --delete --checksum "${CURRENT_ARCHIVE_DIR}/" "${REMOTE_HOST}:${REMOTE_PROJECT_DIR}/build"
