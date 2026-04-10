@@ -2,7 +2,7 @@ import strategyMap from "./tools/strategy";
 
 export const PRICE_API = "";
 
-export const DISCORD_LINK = "https://discord.gg/ysKYC5rs";
+export const DISCORD_LINK = "https://discord.gg/springxfinance";
 export const TWITTER_LINK = "https://x.com/SpringX_Finance";
 export const DOCS_LINK = "https://github.com/TheOfficialSpringX/Whitepaper/blob/main/SpringX%20Whitepaper.pdf";
 
