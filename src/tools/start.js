@@ -24,8 +24,7 @@ export default class Starter {
       totalTvl += item.tvl;
     });
 
-    // let stakedList = await this.initializeStakedList(globalConfig.stakedList, priceInfo, totalTvl);
-    let stakedList = [];
+    let stakedList = await this.initializeStakedList(globalConfig.stakedList, priceInfo, totalTvl);
 
     return {
       poolList,

@@ -27,7 +27,7 @@ let PROJECT_INFO = {
     decimals: 18,
   },
   farmAddress: "0xafF15Ca201C08F05f65d4d0A9d9C368C8356f796",
-  stakedAddress: "",
+  stakedAddress: "0x77e1360Ad6D96D01a62396659BBe8748503EF4af",
 };
 
 let POOL_LIST_INFO = [
@@ -249,6 +249,30 @@ let STAKED_LIST_INFO = [
   {
     id: 902,
     pid: 2,
+    tokenName: "USDai",
+    logo: "/assets/coins/usdai.png",
+    address: "0x0A1a1A107E45b7Ced86833863f482BC5f4ed82EF",
+    farmAddress: PROJECT_INFO.stakedAddress,
+    decimals: 18,
+    rewardTokenInfos: [
+      {
+        tokenName: "USDai",
+        tokenAddress: "0x0A1a1A107E45b7Ced86833863f482BC5f4ed82EF",
+        tokenDecimals: 18,
+        img: "/assets/token/usdai.png",
+        price: 1,
+      },
+    ],
+    dailyEmission: 10,
+    price: 1,
+    apy: 0,
+    tvl: 0,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 903,
+    pid: 3,
     tokenName: "WETH",
     logo: "/assets/coins/weth.svg",
     address: "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",

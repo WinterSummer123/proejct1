@@ -44,17 +44,14 @@ export default function Header() {
             <span style={{ cursor: "not-allowed", color: "rgba(255,255,255,0.5)" }} onClick={() => {}}>
               Farm
             </span>
-            <span style={{ cursor: "not-allowed", color: "rgba(255,255,255,0.5)" }} onClick={() => {}}>
-              Stake
-            </span>
-            {/* <span
+            <span
               className={pathname.toLowerCase().startsWith("/stake") ? "active" : ""}
               onClick={() => {
                 nav("/Stake");
               }}
             >
               Stake
-            </span> */}
+            </span>
             <span
               onClick={() => {
                 window.open(DOCS_LINK, "_open");
@@ -129,17 +126,14 @@ export default function Header() {
               <div style={{ cursor: "not-allowed", color: "rgba(255,255,255,0.2)" }} onClick={() => {}}>
                 Farm
               </div>
-              <div style={{ cursor: "not-allowed", color: "rgba(255,255,255,0.2)" }} onClick={() => {}}>
-                Stake
-              </div>
-              {/* <div
+              <div
                 className={pathname.toLowerCase().startsWith("/stake") ? "active" : ""}
                 onClick={() => {
                   nav("/Stake");
                 }}
               >
                 Stake
-              </div> */}
+              </div>
               <div>Docs</div>
             </div>
             {ToolUtil.isAccountBlank(currentAccount) ? (
