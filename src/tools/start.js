@@ -82,17 +82,13 @@ export default class Starter {
         }
         let tvlAmount = parseFloat(ethers.utils.formatUnits(poolTvl.tvl, GLOBAL_CONFIG.pointTokenInfo.decimals));
         pool.tvl = tvlAmount;
+        let apy =
+          tvlAmount === 0 ? ((40 * 365) / farmTotalTvl) * 100 : ((40 * 365) / (farmTotalTvl + tvlAmount * 20)) * 100;
+        pool.apy = apy;
       });
 
       processedPools.push(...pools);
     }
-
-    let totalRewards = 10 * processedPools.length * 365;
-    let apy = farmTotalTvl === 0 ? 0 : (totalRewards / farmTotalTvl) * 100;
-
-    processedPools.forEach((pool) => {
-      pool.apy = apy;
-    });
 
     return processedPools;
   }
