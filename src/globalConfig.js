@@ -66,7 +66,7 @@ let POOL_LIST_INFO = [
     price: 1,
     tvl: 0,
     tvlAmount: 0,
-    poolApr: 8.17,
+    poolApr: 20,
     reinvestmentApr: 0,
     boostApr: 20,
     youDeposited: 0,
