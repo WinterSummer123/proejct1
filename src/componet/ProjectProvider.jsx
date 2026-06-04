@@ -21,7 +21,7 @@ export default function ProejctProvider({ children }) {
       }
 
       setValue({
-        ...data,
+        dataInfo: { ...data },
         loaded: true,
         refresh,
       });
@@ -34,7 +34,7 @@ export default function ProejctProvider({ children }) {
     refresh();
     intervalRef.current = setInterval(() => {
       refresh();
-    }, 30000);
+    }, 300000);
 
     return () => {
       clearInterval(intervalRef.current);

@@ -10,16 +10,24 @@ import { DISCORD_LINK, TWITTER_LINK } from "../globalConfig";
 import ToolUtil from "../tools/Tool";
 
 export default function Home() {
-  let poolsInfo = GLOBAL_CONFIG.poolList;
   const [featureStep, setFeatureStep] = useState(0);
   let project = useProjectContext();
   const nav = useNavigate();
   const interRef = useRef(null);
 
+  let poolsInfo = Object.keys(GLOBAL_CONFIG).flatMap((chain) => {
+    return GLOBAL_CONFIG[chain].poolList;
+  });
+
   let viewTvl = "$0";
   if (project.loaded) {
-    poolsInfo = project.poolList;
-    viewTvl = ToolUtil.formatPrice(project.projectInfo.totalTvl);
+    poolsInfo = Object.keys(project.dataInfo).flatMap((chain) => {
+      return GLOBAL_CONFIG[chain].poolList;
+    });
+    viewTvl = Object.keys(project.dataInfo).reduce((prev, chain) => {
+      return prev + project.dataInfo[chain].totalTvl;
+    }, 0);
+    viewTvl = ToolUtil.formatPrice(viewTvl);
   }
 
   useEffect(() => {

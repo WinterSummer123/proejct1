@@ -5,7 +5,9 @@ import Tip from "../Tip/Tip.jsx";
 
 import { MetaMaskSDK } from "@metamask/sdk";
 import CoinbaseWalletSDK from "@coinbase/wallet-sdk";
+import ToolUtil from "../../tools/Tool.js";
 
+import { DEFAULT_CHAIN } from "../../globalConfig.js";
 let ConnectorContext = createContext({});
 
 const MMSDK = new MetaMaskSDK({
@@ -23,6 +25,7 @@ export function ConnectorContextProvider({ children }) {
   const [provider, setProvider] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
   const [currentAccount, setCurrentAccount] = useState(null);
+  const [currentChain, setCurrentChain] = useState(DEFAULT_CHAIN);
   let tipRef = useRef();
 
   function initializeInfo(_provider, accounts) {
@@ -42,7 +45,7 @@ export function ConnectorContextProvider({ children }) {
     try {
       accounts = await provider.request({ method: "eth_requestAccounts" });
       initializeInfo(provider, accounts);
-      ContractUtil.detectChain(provider);
+      ContractUtil.detectChain(provider, currentChain);
     } catch (error) {
       tipRef.current.tip(error.message);
       setIsConnected(false);
@@ -62,7 +65,7 @@ export function ConnectorContextProvider({ children }) {
     try {
       accounts = await provider.request({ method: "eth_requestAccounts" });
       initializeInfo(provider, accounts);
-      ContractUtil.detectChain(provider);
+      ContractUtil.detectChain(provider, currentChain);
     } catch (error) {
       tipRef.current.tip(error.message);
       setIsConnected(false);
@@ -101,7 +104,7 @@ export function ConnectorContextProvider({ children }) {
         method: "eth_requestAccounts",
       });
       initializeInfo(okxProvider, accounts);
-      ContractUtil.detectChain(okxProvider);
+      ContractUtil.detectChain(okxProvider, currentChain);
     } catch (error) {
       tipRef.current.tip(error.message);
       setIsConnected(false);
@@ -157,7 +160,18 @@ export function ConnectorContextProvider({ children }) {
       } catch (error) {}
     }
     detectIsRequestAccount();
+    let chain = ToolUtil.load("currentChain");
+
+    if (chain !== "plasma" && chain !== "monad") {
+      chain = DEFAULT_CHAIN;
+    }
+    setCurrentChain(chain);
   }, []);
+
+  function changeChain(chain) {
+    setCurrentChain(chain);
+    ToolUtil.save("currentChain", chain);
+  }
 
   useEffect(() => {
     function handleAccountsChanged(accounts) {
@@ -189,9 +203,11 @@ export function ConnectorContextProvider({ children }) {
         conibaseConnect,
         browserConnect,
         okxConnect,
+        changeChain,
         provider,
         isConnected,
         currentAccount,
+        currentChain,
       }}
     >
       {children}

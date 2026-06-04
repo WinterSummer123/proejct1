@@ -3,20 +3,21 @@ import globalConfig from "../globalConfig.js";
 import { ERC20_ABI, FARM_ABI, LP_ABI } from "./abi";
 
 const MAX_VALUE = "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff";
+
 export default class ContractUtil {
-  static PROVIDER_ARRAY = undefined;
+  static PROVIDER_ARRAY = {};
 
-  static getJsonRpcProvider() {
-    if (this.PROVIDER_ARRAY !== undefined) {
-      return this.PROVIDER_ARRAY[Math.floor(Math.random() * 10) % globalConfig.rpcList.length];
+  static getJsonRpcProvider(chain) {
+    if (this.PROVIDER_ARRAY[chain] !== undefined) {
+      return this.PROVIDER_ARRAY[chain][Math.floor(Math.random() * 10) % globalConfig[chain].rpcList.length];
     }
-    this.PROVIDER_ARRAY = [];
+    this.PROVIDER_ARRAY[chain] = [];
 
-    for (const rpcURL of globalConfig.rpcList) {
-      this.PROVIDER_ARRAY.push(new ethers.providers.JsonRpcProvider(rpcURL));
+    for (const rpcURL of globalConfig[chain].rpcList) {
+      this.PROVIDER_ARRAY[chain].push(new ethers.providers.JsonRpcProvider(rpcURL));
     }
 
-    return this.PROVIDER_ARRAY[Math.floor(Math.random() * 10) % globalConfig.rpcList.length];
+    return this.PROVIDER_ARRAY[chain][Math.floor(Math.random() * 10) % globalConfig[chain].rpcList.length];
   }
   static async getChainId(provider) {
     let chainId = await provider.request({
@@ -25,11 +26,11 @@ export default class ContractUtil {
     return chainId;
   }
 
-  static async switchChain(provider) {
+  static async switchChain(provider, chain) {
     try {
       await provider.request({
         method: "wallet_switchEthereumChain",
-        params: [{ chainId: globalConfig.chainId }],
+        params: [{ chainId: globalConfig[chain].chainId }],
       });
       return {
         status: true,
@@ -42,16 +43,16 @@ export default class ContractUtil {
     }
   }
 
-  static async addChain(provider) {
+  static async addChain(provider, chain) {
     try {
       await provider.request({
         method: "wallet_addEthereumChain",
         params: [
           {
-            chainId: globalConfig.chainId,
-            chainName: globalConfig.chainName,
-            rpcUrls: [globalConfig.rpcList[0]],
-            nativeCurrency: globalConfig.nativeCurrency,
+            chainId: globalConfig[chain].chainId,
+            chainName: globalConfig[chain].chainName,
+            rpcUrls: [globalConfig[chain].rpcList[0]],
+            nativeCurrency: globalConfig[chain].nativeCurrency,
           },
         ],
       });
@@ -66,16 +67,16 @@ export default class ContractUtil {
     }
   }
 
-  static async detectChain(provider) {
+  static async detectChain(provider, chain) {
     let chainId = await this.getChainId(provider);
-    if (parseInt(chainId) === parseInt(globalConfig.chainId)) {
+    if (parseInt(chainId) === parseInt(globalConfig[chain].chainId)) {
       return { status: true };
     }
 
-    let ret = await this.switchChain(provider);
+    let ret = await this.switchChain(provider, chain);
 
     if (ret.status === false && ret?.error?.message !== "User rejected the request.") {
-      ret = await this.addChain(provider);
+      ret = await this.addChain(provider, chain);
       if (ret.status) {
         window.location.reload();
         return { status: true };
@@ -93,8 +94,8 @@ export default class ContractUtil {
     }
   }
 
-  static async getLpInfos(addresses) {
-    let provider = this.getJsonRpcProvider();
+  static async getLpInfos(addresses, chain) {
+    let provider = this.getJsonRpcProvider(chain);
     let promiseArray = [];
     addresses.forEach((address) => {
       let contract = new ethers.Contract(address, LP_ABI, provider);
@@ -104,10 +105,10 @@ export default class ContractUtil {
     return Promise.all(promiseArray);
   }
 
-  static async getTokenBalance(account, token) {
+  static async getTokenBalance(account, token, chain) {
     try {
-      let provider = this.getJsonRpcProvider();
-      if (token.toLowerCase() === globalConfig.chainGasTokenAddress.toLocaleLowerCase()) {
+      let provider = this.getJsonRpcProvider(chain);
+      if (token.toLowerCase() === "0x0000000000000000000000000000000000000000".toLocaleLowerCase()) {
         return await provider.getBalance(account);
       } else {
         let contract = new ethers.Contract(token, ERC20_ABI, provider);
@@ -119,9 +120,9 @@ export default class ContractUtil {
     }
   }
 
-  static async getV3LpSlot0(lpAddress) {
+  static async getV3LpSlot0(lpAddress, chain) {
     try {
-      let provider = this.getJsonRpcProvider();
+      let provider = this.getJsonRpcProvider(chain);
       const tokenContract = new ethers.Contract(lpAddress, LP_ABI, provider);
       const { sqrtPriceX96 } = await tokenContract.safelyGetStateOfAMM();
       return sqrtPriceX96;
@@ -131,12 +132,12 @@ export default class ContractUtil {
     }
   }
 
-  static async getTokenAllowance(token, target, account) {
+  static async getTokenAllowance(token, target, account, chain) {
     try {
-      if (token.toLowerCase() === globalConfig.chainGasTokenAddress.toLocaleLowerCase()) {
+      if (token.toLowerCase() === "0x0000000000000000000000000000000000000000".toLocaleLowerCase()) {
         return MAX_VALUE;
       } else {
-        let provider = this.getJsonRpcProvider();
+        let provider = this.getJsonRpcProvider(chain);
         const tokenContract = new ethers.Contract(token, ERC20_ABI, provider);
         const amountWei = await tokenContract.allowance(account, target);
         return amountWei;
@@ -147,9 +148,9 @@ export default class ContractUtil {
     }
   }
 
-  static async getPoolTotalTvl(farmAddress) {
+  static async getPoolTotalTvl(farmAddress, chain) {
     try {
-      let provider = this.getJsonRpcProvider();
+      let provider = this.getJsonRpcProvider(chain);
       const contract = new ethers.Contract(farmAddress, FARM_ABI, provider);
       const poolTvls = await contract.getPoolTotalTvl();
       return poolTvls;
@@ -159,9 +160,9 @@ export default class ContractUtil {
     }
   }
 
-  static async getUserInfo(pid, account, farmAddress) {
+  static async getUserInfo(pid, account, farmAddress, chain) {
     try {
-      let provider = this.getJsonRpcProvider();
+      let provider = this.getJsonRpcProvider(chain);
       const contract = new ethers.Contract(farmAddress, FARM_ABI, provider);
       return await contract.getUserInfo(pid, account);
     } catch (error) {
@@ -171,9 +172,9 @@ export default class ContractUtil {
     }
   }
 
-  static async getDeposited(pid, account, farmAddress) {
+  static async getDeposited(pid, account, farmAddress, chain) {
     try {
-      let provider = this.getJsonRpcProvider();
+      let provider = this.getJsonRpcProvider(chain);
       const contract = new ethers.Contract(farmAddress, FARM_ABI, provider);
       let [stakedWei] = await contract.getUserInfo(pid, account);
       return stakedWei;
@@ -209,7 +210,7 @@ export default class ContractUtil {
     const contract = new ethers.Contract(farmAddress, FARM_ABI, provider.getSigner());
 
     let tx;
-    if (tokenAddress.toLowerCase() === globalConfig.chainGasTokenAddress.toLocaleLowerCase()) {
+    if (tokenAddress.toLowerCase() === "0x0000000000000000000000000000000000000000".toLocaleLowerCase()) {
       tx = await contract.deposit(pid, 0, { value: amount.toString() });
     } else {
       tx = await contract.deposit(pid, amount);

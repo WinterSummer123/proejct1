@@ -32,7 +32,7 @@ export default function Operation() {
 
   const [introductionIndex, setIntroductionIndex] = useState(0);
 
-  const { provider, currentAccount, isConnected } = useConnectorContext();
+  const { provider, currentAccount, currentChain } = useConnectorContext();
   const project = useProjectContext();
 
   const loadingRef = useRef(null);
@@ -43,15 +43,19 @@ export default function Operation() {
   const { coinAddress, farmAddress } = useParams();
 
   let isLp = pathname.toLowerCase().indexOf("Farm") > -1;
-  let pool = GLOBAL_CONFIG.poolList.find((item) => item.address === coinAddress && item.farmAddress === farmAddress);
+  let pool = GLOBAL_CONFIG[currentChain].poolList.find(
+    (item) => item.address === coinAddress && item.farmAddress === farmAddress,
+  );
   if (project.loaded) {
-    pool = project.poolList.find((item) => item.address === coinAddress && item.farmAddress === farmAddress);
+    pool = project.dataInfo[currentChain].poolList.find(
+      (item) => item.address === coinAddress && item.farmAddress === farmAddress,
+    );
   }
 
   if (pool === undefined) {
-    pool = GLOBAL_CONFIG.poolList.find((item) => item.isLp === isLp);
+    pool = GLOBAL_CONFIG[currentChain].poolList.find((item) => item.isLp === isLp);
     if (project.loaded) {
-      pool = project.poolList.find((item) => item.isLp === isLp);
+      pool = project.dataInfo[currentChain].poolList.find((item) => item.isLp === isLp);
     }
   }
 
@@ -155,7 +159,7 @@ export default function Operation() {
       setEarnedAmount(ZERO);
       return;
     }
-    let userInfo = await ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress);
+    let userInfo = await ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress, currentChain);
     if (userInfo === undefined) {
       return;
     }
@@ -178,12 +182,12 @@ export default function Operation() {
       return;
     }
 
-    let ret = await ContractUtil.getTokenAllowance(pool.address, pool.farmAddress, currentAccount);
+    let ret = await ContractUtil.getTokenAllowance(pool.address, pool.farmAddress, currentAccount, currentChain);
     if (ret !== undefined) {
       setApproveAmount(ret);
     }
 
-    ret = await ContractUtil.getTokenBalance(currentAccount, pool.address);
+    ret = await ContractUtil.getTokenBalance(currentAccount, pool.address, currentChain);
     if (ret !== undefined) {
       setWalletAmount(ret);
     }
@@ -207,7 +211,7 @@ export default function Operation() {
       setShowConnector(true);
       return;
     }
-    let ret = await ContractUtil.detectChain(provider);
+    let ret = await ContractUtil.detectChain(provider, currentChain);
 
     if (!ret.status) {
       tipRef.current.tip(ret.message);
@@ -226,7 +230,7 @@ export default function Operation() {
   }
 
   async function handleDeposit() {
-    let ret = await ContractUtil.detectChain(provider);
+    let ret = await ContractUtil.detectChain(provider, currentChain);
     if (!ret.status) {
       tipRef.current.tip(ret.message);
       return;
@@ -243,10 +247,11 @@ export default function Operation() {
     }
 
     try {
+      debugger;
       loadingRef.current.show();
       await ContractUtil.deposit(pool.pid, pool.address, inputAmount, pool.farmAddress, provider);
-      loadUserDepositInfo(currentAccount);
-      loadUserWalletInfo(currentAccount);
+      await loadUserDepositInfo(currentAccount);
+      await loadUserWalletInfo(currentAccount);
       setDepositedInputValue("");
     } catch (error) {
       tipRef.current.tip(error.reason || error.message);
@@ -255,7 +260,7 @@ export default function Operation() {
   }
 
   async function handleWithdraw() {
-    let ret = await ContractUtil.detectChain(provider);
+    let ret = await ContractUtil.detectChain(provider, currentChain);
     if (!ret.status) {
       tipRef.current.tip(ret.message);
       return;
@@ -288,7 +293,7 @@ export default function Operation() {
     if (viewEarnedAmount === 0) {
       return;
     }
-    let ret = await ContractUtil.detectChain(provider);
+    let ret = await ContractUtil.detectChain(provider, currentChain);
     if (!ret.status) {
       tipRef.current.tip(ret.message);
       return;

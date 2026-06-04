@@ -2,7 +2,6 @@ import { ethers } from "ethers";
 import globalConfig from "../globalConfig";
 import ContractUtil from "./ContractUtil";
 import ValueUtil from "./ValueUtil";
-import GLOBAL_CONFIG from "../globalConfig";
 
 export default class Starter {
   static async start() {
@@ -17,39 +16,43 @@ export default class Starter {
   }
 
   static async calcProjectInfo(priceInfo) {
-    let poolList = await this.initializePool(globalConfig.poolList, priceInfo);
+    let newGlobalConfig = {};
 
-    let totalTvl = 0;
-    poolList.forEach((item) => {
-      totalTvl += item.tvl;
-    });
+    for (let chain in globalConfig) {
+      let info = globalConfig[chain];
+      let poolList = await this.initializePool(info.poolList, priceInfo, chain);
+      let totalTvl = 0;
+      poolList.forEach((item) => {
+        totalTvl += item.tvl;
+      });
 
-    let stakedList = await this.initializeStakedList(globalConfig.stakedList, priceInfo, totalTvl);
+      let stakedList = await this.initializeStakedList(info.stakedList, priceInfo, totalTvl, chain);
 
-    return {
-      poolList,
-      stakedList,
-      projectInfo: {
+      newGlobalConfig[chain] = {
+        poolList,
+        stakedList,
         totalTvl,
-      },
-    };
+      };
+    }
+
+    return newGlobalConfig;
   }
 
-  static async initializePool(configPools, priceInfo) {
+  static async initializePool(configPools, priceInfo, chain) {
     configPools = configPools.filter((pool) => !pool.isLp);
     let farmAddressSet = new Set();
     configPools.forEach((item) => {
       farmAddressSet.add(item.farmAddress);
     });
     let processedPools = [];
-
     for (const farmAddress of farmAddressSet) {
-      let poolTvls = await ContractUtil.getPoolTotalTvl(farmAddress);
+      let poolTvls = await ContractUtil.getPoolTotalTvl(farmAddress, chain);
 
       let poolTvlMap = {};
       poolTvls.forEach((element) => {
         poolTvlMap[element.pid.toNumber()] = element;
       });
+
       let pools = configPools.filter((item) => item.farmAddress === farmAddress);
 
       pools = this._processPoolTvlAndPrice(pools, poolTvlMap, priceInfo);
@@ -60,14 +63,14 @@ export default class Starter {
     return processedPools;
   }
 
-  static async initializeStakedList(configPools, priceInfo, farmTotalTvl) {
+  static async initializeStakedList(configPools, priceInfo, farmTotalTvl, chain) {
     let farmAddressSet = new Set();
     configPools.forEach((item) => {
       farmAddressSet.add(item.farmAddress);
     });
     let processedPools = [];
     for (const farmAddress of farmAddressSet) {
-      let poolTvls = await ContractUtil.getPoolTotalTvl(farmAddress);
+      let poolTvls = await ContractUtil.getPoolTotalTvl(farmAddress, chain);
 
       let poolTvlMap = {};
       poolTvls.forEach((element) => {
@@ -80,7 +83,7 @@ export default class Starter {
         if (poolTvl === undefined) {
           return;
         }
-        let tvlAmount = parseFloat(ethers.utils.formatUnits(poolTvl.tvl, GLOBAL_CONFIG.pointTokenInfo.decimals));
+        let tvlAmount = parseFloat(ethers.utils.formatUnits(poolTvl.tvl, 18));
         pool.tvl = tvlAmount;
         let apy =
           tvlAmount === 0 ? ((40 * 365) / farmTotalTvl) * 100 : ((40 * 365) / (farmTotalTvl + tvlAmount * 20)) * 100;

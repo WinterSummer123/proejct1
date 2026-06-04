@@ -4,17 +4,33 @@ import "./header.scss";
 import { useLocation, useNavigate } from "react-router-dom";
 import toggleImg from "./toggle.svg";
 import closeImg from "./close.svg";
-import ConnectorPanel from "../Connector/ConnectorPanel";
+import arrowImg from "./arrow.svg";
+import ConnectorPanel, { ChainPanel, plasmaImg, monadImg } from "../Connector/ConnectorPanel";
 import { useConnectorContext } from "../Connector/useProviderContext";
 import ToolUtil from "../../tools/Tool";
 import { DOCS_LINK } from "../../globalConfig";
 
 export default function Header() {
+  const [showChain, setShowChain] = useState(false);
   const [showConnector, setShowConnector] = useState(false);
   const [showMobileNav, setShowMobileNav] = useState(false);
-  const { currentAccount } = useConnectorContext();
+  const { currentAccount, currentChain, changeChain } = useConnectorContext();
   const nav = useNavigate();
   const { pathname } = useLocation();
+
+  let chainImg;
+  if (currentChain === "plasma") {
+    chainImg = plasmaImg;
+  } else if (currentChain === "monad") {
+    chainImg = monadImg;
+  }
+
+  function handleChangeChain(chain) {
+    changeChain(chain);
+    if (pathname.toLowerCase().startsWith("/vault")) {
+      nav("/vault");
+    }
+  }
 
   return (
     <>
@@ -71,6 +87,15 @@ export default function Header() {
             </div>
           ) : (
             <>
+              <div
+                className="chain-button"
+                onClick={() => {
+                  setShowChain(true);
+                }}
+              >
+                <img src={chainImg} alt="" />
+                <img src={arrowImg} alt="" />
+              </div>
               {ToolUtil.isAccountBlank(currentAccount) ? (
                 <div
                   className="action-button"
@@ -156,6 +181,14 @@ export default function Header() {
           closeCallback={() => {
             setShowConnector(false);
           }}
+        />
+      )}
+      {showChain && (
+        <ChainPanel
+          closeCallback={() => {
+            setShowChain(false);
+          }}
+          changeChain={handleChangeChain}
         />
       )}
     </>

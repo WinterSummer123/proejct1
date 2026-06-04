@@ -5,13 +5,14 @@ import coinbaseImg from "./coinbase.svg";
 import metamaskImg from "./metamask.svg";
 import walletImg from "./wallet.svg";
 import okxImg from "./okx.svg";
+import monadImg from "./monad.webp";
+import plasmaImg from "./plasma.webp";
 
 import { useConnectorContext } from "./useProviderContext";
 
 export default function ConnectorPanel(props) {
   const { closeCallback } = props;
-  const { metamaskConnect, conibaseConnect, browserConnect, okxConnect } =
-    useConnectorContext();
+  const { metamaskConnect, conibaseConnect, browserConnect, okxConnect } = useConnectorContext();
 
   async function onMetamaskClick() {
     let ret = await metamaskConnect();
@@ -77,3 +78,47 @@ export default function ConnectorPanel(props) {
     </div>
   );
 }
+
+function ChainPanel(props) {
+  const { closeCallback, changeChain } = props;
+
+  function handleClose(e) {
+    e.stopPropagation();
+    closeCallback();
+  }
+
+  return (
+    <div className="chainPanel">
+      <div className="panel">
+        <div className="title">
+          <span>Select Chain</span>
+          <img src={closeImg} alt="" onClick={handleClose} />
+        </div>
+        <div className="content">
+          <div
+            className="item"
+            onClick={() => {
+              changeChain("plasma");
+              closeCallback();
+            }}
+          >
+            <img src={plasmaImg} alt="" />
+            <span>Plasma</span>
+          </div>
+          <div
+            className="item"
+            onClick={() => {
+              changeChain("monad");
+              closeCallback();
+            }}
+          >
+            <img src={monadImg} alt="" />
+            <span>Monad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export { monadImg, plasmaImg, ChainPanel };

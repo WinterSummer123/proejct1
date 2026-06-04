@@ -88,7 +88,7 @@ export default function Vault() {
   const [isDesc, setIsDesc] = useState(0);
   const [userDepositInfo, setUserDepositInfo] = useState({});
   const [showAll, setShowAll] = useState(true);
-  const { currentAccount } = useConnectorContext();
+  const { currentAccount, currentChain } = useConnectorContext();
   const project = useProjectContext();
   const { pathname } = useLocation();
   const nav = useNavigate();
@@ -100,11 +100,11 @@ export default function Vault() {
     currentUserEarned = 0;
 
   let isFarm = pathname.toLowerCase().indexOf("Farm") >= 0;
-  let pools = GLOBAL_CONFIG.poolList.filter((item) => item.isLp === isFarm);
+  let pools = GLOBAL_CONFIG[currentChain].poolList.filter((item) => item.isLp === isFarm);
 
   if (project.loaded) {
-    totalTvl = project.projectInfo.totalTvl;
-    pools = project.poolList.filter((item) => item.isLp === isFarm);
+    totalTvl = project.dataInfo[currentChain].totalTvl;
+    pools = project.dataInfo[currentChain].poolList.filter((item) => item.isLp === isFarm);
   }
   let ret = disposePools(pools, userDepositInfo);
   pools = ret.pools;
@@ -139,14 +139,13 @@ export default function Vault() {
     }
 
     let reqPromise = pools.map((pool) => {
-      return ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress);
+      return ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress, currentChain);
     });
     let repArray = await Promise.all(reqPromise);
     let retMap = {};
     for (let index = 0; index < pools.length; index++) {
       retMap[pools[index].id] = repArray[index];
     }
-
     setUserDepositInfo(retMap);
   }
 

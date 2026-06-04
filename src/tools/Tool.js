@@ -49,14 +49,7 @@ export default class ToolUtil {
   }
 
   static isValueBlank(value) {
-    if (
-      value === null ||
-      value === "" ||
-      value === undefined ||
-      value === "0.0" ||
-      value === "0" ||
-      value === 0
-    ) {
+    if (value === null || value === "" || value === undefined || value === "0.0" || value === "0" || value === 0) {
       return true;
     }
 
@@ -64,12 +57,7 @@ export default class ToolUtil {
   }
 
   static convertToThousandSeparator(num, decimal = 2) {
-    if (
-      num === "" ||
-      num === undefined ||
-      num === null ||
-      parseFloat(num) === 0
-    ) {
+    if (num === "" || num === undefined || num === null || parseFloat(num) === 0) {
       return 0;
     }
     let num2 = parseFloat(num).toFixed(decimal);
@@ -219,11 +207,13 @@ export default class ToolUtil {
   }
 
   static load(key) {
+    let ret;
     if (window.localStorage === undefined) {
-      return window[key];
+      ret = window[key];
     } else {
-      return window.localStorage.getItem(key);
+      ret = window.localStorage.getItem(key);
     }
+    return ret;
   }
 
   static strEqual(str1, str2, caseInsensitive) {

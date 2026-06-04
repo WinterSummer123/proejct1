@@ -13,7 +13,7 @@ import Tip from "../componet/Tip/Tip";
 import ConnectorPanel from "../componet/Connector/ConnectorPanel";
 import { useProjectContext } from "../componet/ProjectProvider";
 
-function disposePools(originPools, userDepositInfo) {
+function disposePools(originPools, userDepositInfo, currentChain) {
   let totalDeposit = 0,
     totalEarned = 0;
   let pools = originPools.map((pool) => {
@@ -26,7 +26,9 @@ function disposePools(originPools, userDepositInfo) {
         unclaimedYieldAmount: 0,
       };
     }
-    let depositedAmount = parseFloat(ethers.utils.formatUnits(userInfo.staked, GLOBAL_CONFIG.pointTokenInfo.decimals));
+    let depositedAmount = parseFloat(
+      ethers.utils.formatUnits(userInfo.staked, GLOBAL_CONFIG[currentChain].pointTokenInfo.decimals),
+    );
     let pendingAmount;
     for (let i = 0; i < userInfo.rewardTokens.length; i++) {
       if (userInfo.rewardTokens[i].toLowerCase() === pool.address.toLowerCase()) {
@@ -63,24 +65,24 @@ export default function Stake() {
   const [withdrawInputValue, setWithdrawInputValue] = useState("");
   const [isDeposit, setIsDeposit] = useState(true);
 
-  const { provider, currentAccount, isConnected } = useConnectorContext();
+  const { provider, currentAccount, currentChain } = useConnectorContext();
   const loadingRef = useRef(null);
   const tipRef = useRef(null);
   const interRef = useRef(null);
 
   const project = useProjectContext();
 
-  let pools = GLOBAL_CONFIG.stakedList;
+  let pools = GLOBAL_CONFIG[currentChain].stakedList;
   if (project.loaded) {
-    pools = [...project.stakedList];
+    pools = [...project.dataInfo[currentChain].stakedList];
   }
 
-  let ret = disposePools(pools, userDepositInfo);
+  let ret = disposePools(pools, userDepositInfo, currentChain);
   pools = ret.pools;
 
   let pool = pools[currentPoolIndex];
 
-  let decimals = GLOBAL_CONFIG.pointTokenInfo.decimals;
+  let decimals = GLOBAL_CONFIG[currentChain].pointTokenInfo.decimals;
 
   let viewWalletAmount = parseFloat(ethers.utils.formatUnits(walletAmount, decimals)),
     viewDepositAmount = pool.youDepositedAmount,
@@ -108,7 +110,7 @@ export default function Stake() {
     }
 
     let reqPromise = pools.map((pool) => {
-      return ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress);
+      return ContractUtil.getUserInfo(pool.pid, currentAccount, pool.farmAddress, currentChain);
     });
     let repArray = await Promise.all(reqPromise);
     let retMap = {};
@@ -126,26 +128,32 @@ export default function Stake() {
     }
 
     let ret = await ContractUtil.getTokenAllowance(
-      GLOBAL_CONFIG.pointTokenInfo.address,
+      GLOBAL_CONFIG[currentChain].pointTokenInfo.address,
       pool.farmAddress,
       currentAccount,
+      currentChain,
     );
     if (ret !== undefined) {
       setApproveAmount(ret);
     }
 
-    ret = await ContractUtil.getTokenBalance(currentAccount, GLOBAL_CONFIG.pointTokenInfo.address);
+    ret = await ContractUtil.getTokenBalance(
+      currentAccount,
+      GLOBAL_CONFIG[currentChain].pointTokenInfo.address,
+      currentChain,
+    );
     if (ret !== undefined) {
       setWalletAmount(ret);
     }
   }
 
   async function handleApprove() {
+    debugger;
     if (ToolUtil.isAccountBlank(currentAccount)) {
       setShowConnector(true);
       return;
     }
-    let ret = await ContractUtil.detectChain(provider);
+    let ret = await ContractUtil.detectChain(provider, currentChain);
 
     if (!ret.status) {
       tipRef.current.tip(ret.message);
@@ -154,7 +162,7 @@ export default function Stake() {
 
     try {
       loadingRef.current.show();
-      await ContractUtil.approveToken(GLOBAL_CONFIG.pointTokenInfo.address, pool.farmAddress, provider);
+      await ContractUtil.approveToken(GLOBAL_CONFIG[currentChain].pointTokenInfo.address, pool.farmAddress, provider);
       loadUserWalletInfo(currentAccount);
     } catch (error) {
       tipRef.current.tip(error.reason || error.message);
@@ -164,7 +172,7 @@ export default function Stake() {
   }
 
   async function handleDeposit() {
-    let ret = await ContractUtil.detectChain(provider);
+    let ret = await ContractUtil.detectChain(provider, currentChain);
     if (!ret.status) {
       tipRef.current.tip(ret.message);
       return;
@@ -173,7 +181,10 @@ export default function Stake() {
     if (ToolUtil.isValueBlank(depositedInputValue)) {
       return;
     }
-    let inputAmount = ethers.utils.parseUnits(depositedInputValue.toString(), GLOBAL_CONFIG.pointTokenInfo.decimals);
+    let inputAmount = ethers.utils.parseUnits(
+      depositedInputValue.toString(),
+      GLOBAL_CONFIG[currentChain].pointTokenInfo.decimals,
+    );
 
     if (inputAmount.gt(walletAmount)) {
       setDepositedInputValue(viewWalletAmount.toString());
@@ -183,7 +194,7 @@ export default function Stake() {
       loadingRef.current.show();
       await ContractUtil.deposit(
         pool.pid,
-        GLOBAL_CONFIG.pointTokenInfo.address,
+        GLOBAL_CONFIG[currentChain].pointTokenInfo.address,
         inputAmount,
         pool.farmAddress,
         provider,
@@ -198,7 +209,7 @@ export default function Stake() {
   }
 
   async function handleWithdraw() {
-    let ret = await ContractUtil.detectChain(provider);
+    let ret = await ContractUtil.detectChain(provider, currentChain);
     if (!ret.status) {
       tipRef.current.tip(ret.message);
       return;
@@ -208,7 +219,10 @@ export default function Stake() {
       return;
     }
 
-    let amount = ethers.utils.parseUnits(withdrawInputValue.toString(), GLOBAL_CONFIG.pointTokenInfo.decimals);
+    let amount = ethers.utils.parseUnits(
+      withdrawInputValue.toString(),
+      GLOBAL_CONFIG[currentChain].pointTokenInfo.decimals,
+    );
 
     if (amount.gt(pool.youDeposited)) {
       setWithdrawInputValue(viewDepositAmount.toString());
@@ -231,7 +245,7 @@ export default function Stake() {
     if (viewEarnedAmount === 0) {
       return;
     }
-    let ret = await ContractUtil.detectChain(provider);
+    let ret = await ContractUtil.detectChain(provider, currentChain);
     if (!ret.status) {
       tipRef.current.tip(ret.message);
       return;
@@ -254,9 +268,19 @@ export default function Stake() {
       value = "0" + value;
     }
     if (isDeposit) {
-      return ToolUtil.fixDecimal(value, fixedNum, viewWalletAmount, GLOBAL_CONFIG.pointTokenInfo.decimals);
+      return ToolUtil.fixDecimal(
+        value,
+        fixedNum,
+        viewWalletAmount,
+        GLOBAL_CONFIG[currentChain].pointTokenInfo.decimals,
+      );
     } else {
-      return ToolUtil.fixDecimal(value, fixedNum, viewDepositAmount, GLOBAL_CONFIG.pointTokenInfo.decimals);
+      return ToolUtil.fixDecimal(
+        value,
+        fixedNum,
+        viewDepositAmount,
+        GLOBAL_CONFIG[currentChain].pointTokenInfo.decimals,
+      );
     }
   }
 
@@ -372,7 +396,7 @@ export default function Stake() {
                 <div className="left">
                   <div>Balance</div>
                   <div className="icon-info">
-                    <img src={GLOBAL_CONFIG.pointTokenInfo.logo} alt="" />
+                    <img src={GLOBAL_CONFIG[currentChain].pointTokenInfo.logo} alt="" />
                     <span>
                       {isDeposit
                         ? ToolUtil.formatNumber(viewWalletAmount, 4)
@@ -420,7 +444,7 @@ export default function Stake() {
                 </div>
                 <div className="input-wrapper">
                   <div className="left">
-                    <img src={GLOBAL_CONFIG.pointTokenInfo.logo} alt="" />
+                    <img src={GLOBAL_CONFIG[currentChain].pointTokenInfo.logo} alt="" />
                     {isDeposit ? (
                       <input
                         key="deposit"

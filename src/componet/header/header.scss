@@ -56,6 +56,7 @@
         }
       }
     }
+
     .launch-button {
       width: 160px;
       height: 40px;
@@ -65,6 +66,25 @@
       background-color: #6cffd0;
       border-radius: 8px;
       cursor: pointer;
+    }
+    .chain-button {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      border: 1px solid #ada9a9;
+      padding: 0px 10px;
+      margin-right: 10px;
+      border-radius: 10px;
+      background-color: #28433a;
+      cursor: pointer;
+      img:first-of-type {
+        width: 26px;
+        border-radius: 50%;
+        margin-right: 4px;
+      }
+      img:last-of-type {
+        width: 18px;
+      }
     }
     .action-button {
       width: 160px;

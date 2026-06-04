@@ -1,17 +1,19 @@
 import axios from "axios";
-import globalConfig, { PRICE_API } from "../globalConfig.js";
+import { PRICE_API } from "../globalConfig.js";
 import ContractUtil from "./ContractUtil";
 import ToolUtil from "./Tool";
 import { ethers } from "ethers";
 
-const COINGECKO_IDS = ["usdt0", "ethena-usde", "USDai", "stargate-bridged-weth"];
+const COINGECKO_IDS = ["usdt0", "ethena-usde", "USDai", "stargate-bridged-weth", "wrapped-monad", "agora-dollar"];
 
 const COINGECKO_IDS_TO_TOKEN_NAME = {
   ethereum: ["ETH", "WETH"],
-  usdt0: ["USDT0"],
+  usdt0: ["USDT0", "USDC"],
   "ethena-usde": ["USDe"],
   usdai: ["USDai"],
   "stargate-bridged-weth": ["WETH"],
+  "wrapped-monad": ["wmon"],
+  "agora-dollar": ["AUSD"],
 };
 
 export default class ValueUtil {
@@ -78,20 +80,19 @@ export default class ValueUtil {
       return undefined;
     }
 
-    let lpPrice = await this.calculateLpPrice([...globalConfig.poolList], basePrice);
+    // let lpPrice = await this.calculateLpPrice([...globalConfig.poolList], basePrice);
 
     let priceInfo = {
       ...basePrice,
-      ...lpPrice,
     };
 
-    for (const key in priceInfo) {
-      if (key === globalConfig.projectTokenKey.toUpperCase()) {
-        priceInfo[key] = parseFloat(priceInfo[key].toFixed(4));
-      } else {
-        priceInfo[key] = parseFloat(priceInfo[key].toFixed(2));
-      }
-    }
+    // for (const key in priceInfo) {
+    //   if (key === globalConfig.projectTokenKey.toUpperCase()) {
+    //     priceInfo[key] = parseFloat(priceInfo[key].toFixed(4));
+    //   } else {
+    //     priceInfo[key] = parseFloat(priceInfo[key].toFixed(2));
+    //   }
+    // }
 
     return {
       priceInfo,
