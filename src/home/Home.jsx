@@ -62,11 +62,11 @@ export default function Home() {
         <div className="main-box">
           <div className="left">
             <div>
-              Specialized <span>Yield Optimization</span> on Plasma
+              Specialized <span>Yield Optimization</span> on Monad
             </div>
             <div>
-              SpringX is a next-generation Plasma-native yield aggregator, utilizing battle-tested strategies to
-              generate sustainable passive yield.
+              SpringX is a next-generation Monad-native yield aggregator, utilizing battle-tested strategies to generate
+              sustainable passive yield.
             </div>
             <div
               className="action-btn"

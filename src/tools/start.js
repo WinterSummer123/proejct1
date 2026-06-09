@@ -85,8 +85,15 @@ export default class Starter {
         }
         let tvlAmount = parseFloat(ethers.utils.formatUnits(poolTvl.tvl, 18));
         pool.tvl = tvlAmount;
-        let apy =
-          tvlAmount === 0 ? ((40 * 365) / farmTotalTvl) * 100 : ((40 * 365) / (farmTotalTvl + tvlAmount * 20)) * 100;
+        let apy;
+        if (chain === "plasma") {
+          apy =
+            tvlAmount === 0 ? ((40 * 365) / farmTotalTvl) * 100 : ((40 * 365) / (farmTotalTvl + tvlAmount * 20)) * 100;
+        } else {
+          apy =
+            tvlAmount === 0 ? ((20 * 365) / farmTotalTvl) * 100 : ((20 * 365) / (farmTotalTvl + tvlAmount * 20)) * 100;
+        }
+
         pool.apy = apy;
       });
 

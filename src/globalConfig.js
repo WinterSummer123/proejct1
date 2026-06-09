@@ -321,7 +321,7 @@ let MONAD_POOL_LIST_INFO = [
   {
     id: 200,
     pid: 0,
-    strategyInfo: strategyMap["100"].strategyInfo,
+    strategyInfo: strategyMap["200"].strategyInfo,
     tokenName: "USDC",
     coingeckoKey: "usd-coin",
     coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/usd-coin/ohlc?vs_currency=usd&days=7",
@@ -362,7 +362,7 @@ let MONAD_POOL_LIST_INFO = [
   {
     id: 201,
     pid: 1,
-    strategyInfo: strategyMap["100"].strategyInfo,
+    strategyInfo: strategyMap["201"].strategyInfo,
     tokenName: "USDT0",
     coingeckoKey: "usdt0",
     coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/usdt0/ohlc?vs_currency=usd&days=7",
@@ -403,7 +403,7 @@ let MONAD_POOL_LIST_INFO = [
   {
     id: 202,
     pid: 2,
-    strategyInfo: strategyMap["100"].strategyInfo,
+    strategyInfo: strategyMap["202"].strategyInfo,
     tokenName: "WMON",
     coingeckoKey: "wrapped-monad",
     coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/wrapped-monad/ohlc?vs_currency=usd&days=7",
@@ -444,7 +444,7 @@ let MONAD_POOL_LIST_INFO = [
   {
     id: 203,
     pid: 3,
-    strategyInfo: strategyMap["102"].strategyInfo,
+    strategyInfo: strategyMap["203"].strategyInfo,
     tokenName: "WETH",
     coingeckoKey: "stargate-bridged-weth",
     coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/stargate-bridged-weth/ohlc?vs_currency=usd&days=7",
@@ -485,7 +485,7 @@ let MONAD_POOL_LIST_INFO = [
   {
     id: 204,
     pid: 4,
-    strategyInfo: strategyMap["103"].strategyInfo,
+    strategyInfo: strategyMap["204"].strategyInfo,
     tokenName: "AUSD",
     coingeckoKey: "agora-dollar",
     coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/agora-dollar/ohlc?vs_currency=usd&days=7",

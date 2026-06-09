@@ -19,6 +19,26 @@ const strategyMap = {
     strategyInfo:
       "The vault supplies users’ WETH to AAVE to accrue interest. In addition to supply yield, it converts reward tokens into WETH and compounds them back into the position. All transaction costs associated with these operations are shared across the vault’s participants.",
   },
+  200: {
+    strategyInfo:
+      "The vault supplies users’ USDC to Euler to accrue interest. In addition to supply yield, it converts reward tokens into USDC and compounds them back into the position. All transaction costs associated with these operations are shared across the vault’s participants.",
+  },
+  201: {
+    strategyInfo:
+      "The vault supplies users’ USDT0 to Neverland to accrue interest. In addition to supply yield, it converts reward tokens into USDT0 and compounds them back into the position. All transaction costs associated with these operations are shared across the vault’s participants.",
+  },
+  202: {
+    strategyInfo:
+      "The vault supplies users’ WMON to Morpho Blue to accrue interest. In addition to supply yield, it converts reward tokens into WMON and compounds them back into the position. All transaction costs associated with these operations are shared across the vault’s participants.",
+  },
+  203: {
+    strategyInfo:
+      "The vault supplies users’ WETH to Euler to accrue interest. In addition to supply yield, it converts reward tokens into WETH and compounds them back into the position. All transaction costs associated with these operations are shared across the vault’s participants.",
+  },
+  204: {
+    strategyInfo:
+      "The vault supplies users’ AUSD to Euler to accrue interest. In addition to supply yield, it converts reward tokens into AUSD and compounds them back into the position. All transaction costs associated with these operations are shared across the vault’s participants.",
+  },
 };
 
 export default strategyMap;
