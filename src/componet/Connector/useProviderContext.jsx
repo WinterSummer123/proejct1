@@ -171,6 +171,7 @@ export function ConnectorContextProvider({ children }) {
   function changeChain(chain) {
     setCurrentChain(chain);
     ToolUtil.save("currentChain", chain);
+    // window.location.reload();
   }
 
   useEffect(() => {

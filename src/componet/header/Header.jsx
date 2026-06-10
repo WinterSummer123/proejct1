@@ -173,6 +173,24 @@ export default function Header() {
             ) : (
               <div className="action-button">{currentAccount.slice(0, 6) + "..." + currentAccount.slice(-5)}</div>
             )}
+            <div className="mobile-chain-toggle">
+              <div
+                className={currentChain === "plasma" ? "active" : ""}
+                onClick={() => {
+                  handleChangeChain("plasma");
+                }}
+              >
+                <img src={plasmaImg} alt="" />
+              </div>
+              <div
+                className={currentChain === "plasma" ? "" : "active"}
+                onClick={() => {
+                  handleChangeChain("monad");
+                }}
+              >
+                <img src={monadImg} alt="" />
+              </div>
+            </div>
           </div>
         )}
       </div>

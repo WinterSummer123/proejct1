@@ -100,6 +100,7 @@ export default function Vault() {
     currentUserEarned = 0;
 
   let isFarm = pathname.toLowerCase().indexOf("Farm") >= 0;
+
   let pools = GLOBAL_CONFIG[currentChain].poolList.filter((item) => item.isLp === isFarm);
 
   if (project.loaded) {

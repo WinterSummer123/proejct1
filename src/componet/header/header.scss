@@ -145,5 +145,26 @@
       border-radius: 8px;
       cursor: pointer;
     }
+    .mobile-chain-toggle {
+      display: inline-flex;
+      align-items: center;
+      column-gap: 10px;
+      background-color: rgb(55, 55, 55);
+      margin-top: 10px;
+      border-radius: 8px;
+
+      img {
+        width: 32px;
+        border-radius: 4px;
+      }
+      div {
+        display: flex;
+        align-items: center;
+        padding: 4px;
+      }
+      .active {
+        background-color: #62d5b1;
+      }
+    }
   }
 }
