@@ -367,7 +367,7 @@ let MONAD_POOL_LIST_INFO = [
     coingeckoKey: "usdt0",
     coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/usdt0/ohlc?vs_currency=usd&days=7",
     platform: "Neverland",
-    platformImg: "/assets/platform/usdt0.svg",
+    platformImg: "/assets/platform/neverland.webp",
     riskLevel: 1,
     isLp: false,
     logo: "/assets/coins/usdt0.svg",
