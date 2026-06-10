@@ -95,6 +95,10 @@ export default class Starter {
         }
 
         pool.apy = apy;
+
+        let priceKey = pool.priceKey === undefined ? pool.tokenName.toUpperCase() : pool.priceKey.toUpperCase();
+        let price = priceInfo[priceKey] === undefined ? pool.price : priceInfo[priceKey];
+        pool.price = price;
       });
 
       processedPools.push(...pools);

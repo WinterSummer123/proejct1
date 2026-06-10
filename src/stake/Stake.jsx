@@ -148,7 +148,6 @@ export default function Stake() {
   }
 
   async function handleApprove() {
-    debugger;
     if (ToolUtil.isAccountBlank(currentAccount)) {
       setShowConnector(true);
       return;

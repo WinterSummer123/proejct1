@@ -247,7 +247,6 @@ export default function Operation() {
     }
 
     try {
-      debugger;
       loadingRef.current.show();
       await ContractUtil.deposit(pool.pid, pool.address, inputAmount, pool.farmAddress, provider);
       await loadUserDepositInfo(currentAccount);
