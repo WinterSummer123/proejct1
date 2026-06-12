@@ -75,6 +75,13 @@ export default function Header() {
             >
               Docs
             </span>
+            <span
+              onClick={() => {
+                window.open("https://symbiosis.finance/", "_open");
+              }}
+            >
+              Bridge
+            </span>
           </div>
           {pathname === "/Home" || pathname === "/" ? (
             <div

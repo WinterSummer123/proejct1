@@ -457,8 +457,9 @@ export default function Operation() {
                   <p>Description</p>
                   <div>
                     This vault activates SpringX’s Auto-Liquidity Platform (ALP) mechanism to optimize earning
-                    opportunities on Plasma, such as incentives from Aave. Yields with minimum risk exposure are
-                    systematically aggregated, resilient to price fluctuation and other interfering factors.
+                    opportunities on {currentChain === "plasma" ? "Plasma" : "Monad"}, such as incentives from Aave.
+                    Yields with minimum risk exposure are systematically aggregated, resilient to price fluctuation and
+                    other interfering factors.
                   </div>
                 </div>
                 <div className="data-row">
