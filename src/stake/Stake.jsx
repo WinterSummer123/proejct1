@@ -357,7 +357,7 @@ export default function Stake() {
           </div>
         </div>
         <div className="stake-list-wrapper">
-          <div>Select pool</div>
+          <div>Select a pool</div>
           <div>
             <div className="pool-list">
               <div className="list-header">

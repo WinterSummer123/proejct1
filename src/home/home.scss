@@ -22,7 +22,8 @@
       background-position: 0rem 0rem;
     }
     .main-box {
-      width: 1330px;
+      max-width: 1330px;
+      width: 100%;
       height: calc(100vh - 200px);
       margin: 0 auto;
       display: flex;
@@ -84,7 +85,8 @@
       }
     }
     .tvl-audit-box {
-      width: 1330px;
+      max-width: 1330px;
+      width: 100%;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -173,7 +175,8 @@
   }
 
   .features-box {
-    width: 1330px;
+    max-width: 1330px;
+    width: 100%;
     margin: 0 auto;
     margin-top: 150px;
     @media screen and (max-width: 1024px) {
@@ -190,9 +193,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      @media screen and (max-width: 1024px) {
-        flex-wrap: wrap;
-      }
+      flex-wrap: wrap;
       .left {
         width: 590px;
         @media screen and (max-width: 1024px) {
@@ -275,7 +276,8 @@
       display: none;
       position: absolute;
       height: 820px;
-      width: 1330px;
+      max-width: 1330px;
+      width: 100%;
       background-size: contain;
       background-repeat: no-repeat;
       background-position: 0px 50px;
@@ -560,12 +562,14 @@
   }
 
   .soar-step-box {
-    width: 1330px;
+    max-width: 1330px;
+    width: 100%;
     margin: 0 auto;
     margin-top: 200px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+    column-gap: 20px;
     @media screen and (max-width: 1024px) {
       width: 100%;
       margin-top: 1.2rem;
@@ -578,6 +582,10 @@
       border-radius: 20px;
       border: 1px solid rgba(108, 255, 208, 0.16);
       background: #161f1d;
+      width: 45%;
+      img {
+        width: 100%;
+      }
       @media screen and (max-width: 1024px) {
         width: 100%;
         padding: 0px;

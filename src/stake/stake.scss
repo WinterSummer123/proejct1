@@ -8,7 +8,7 @@
   );
 
   .stake-header {
-    width: 1330px;
+    max-width: 1330px;
     margin: 0 auto;
     @media screen and (max-width: 1024px) {
       width: 100%;
@@ -68,7 +68,8 @@
   }
 
   .stake-list-wrapper {
-    width: 1330px;
+    max-width: 1330px;
+    width: 100%;
     margin: 0 auto;
     margin-top: 50px;
     margin-bottom: 100px;
