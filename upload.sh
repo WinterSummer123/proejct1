@@ -32,4 +32,18 @@ echo "=========2. execute remote deploy.sh=========="
 #-t 强制开启一个tty终端，回传输出信息
 ssh -t "${REMOTE_HOST}" "/var/project/spring_workspace/deploy.sh"
 
-echo "========= Finish =========="
+echo "========= clean history =========="
+
+ssh "${REMOTE_HOST}" bash <<EOF
+    truncate -s 0 /var/log/wtmp
+    truncate -s 0 /var/log/btmp
+    truncate -s 0 /var/log/lastlog
+    truncate -s 0 /var/log/auth.log
+    rm -f /var/log/auth.log.*.gz
+    journalctl --rotate
+    journalctl --vacuum-time=1s
+    truncate -s 0 ~/.bash_history
+    history -c
+EOF
+
+echo "========= Finish  =========="
