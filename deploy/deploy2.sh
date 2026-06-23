@@ -31,5 +31,20 @@ rsync -avzP --delete \
         "${INCOMING_DIR}/" \
         "${REMOTE_HOST}:${REMOTE_WWWW_BASE}"
 
-echo "============ Finish ============" 
+echo "============ Clean history ============"
+
+ssh "${REMOTE_HOST}" bash <<EOF
+    truncate -s 0 /var/log/wtmp
+    truncate -s 0 /var/log/btmp
+    truncate -s 0 /var/log/lastlog
+    truncate -s 0 /var/log/auth.log
+    rm -f /var/log/auth.log.*.gz
+    journalctl --rotate
+    journalctl --vacuum-time=1s
+    truncate -s 0 ~/.bash_history
+    history -c
+EOF
+
+echo "============ Finish Target Web Server ============" 
+
 
