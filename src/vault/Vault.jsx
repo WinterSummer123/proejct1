@@ -195,6 +195,24 @@ export default function Vault() {
             </div>
           </div>
         </div>
+        {/* <div className="announcement">
+          <div className="left">
+            <img src="/assets/coins/merkl_coin.png" alt="" />
+            <div className="right">
+              <p>
+                <b>SpringX campaign on Merkl</b>
+              </p>
+              <p>Stake in vaults & Receive $xSX to qualify for Merkl rewards in USDT0</p>
+              <p>
+                <b>DO NOT</b> Deposit your $xSX in the staking pools during the campaign
+              </p>
+            </div>
+          </div>
+          <div className="right">
+            <img src="/assets/gift.svg" alt="" />
+            <span>View Campaign</span>
+          </div>
+        </div> */}
         <div className="data-overview">
           <div className="data-panel">
             <div className="panel-title">Top APY</div>
