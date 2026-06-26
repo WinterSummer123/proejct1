@@ -476,7 +476,7 @@ export default function Operation() {
                             <span>{ToolUtil.formatPercentage(pool.poolApr + pool.reinvestmentApr)}</span>
                           </div>
                           <div>
-                            <span>Boost</span>
+                            <span>Boost (in $xSX)</span>
                             <span>{ToolUtil.formatPercentage(pool.boostApr)}</span>
                           </div>
                         </div>
