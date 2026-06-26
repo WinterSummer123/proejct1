@@ -201,6 +201,7 @@ export default function Vault() {
             <div className="right">
               <p>
                 <b>SpringX campaign on Merkl</b>
+                <i>GMT 9:00 June 26th, 2026 - GMT 9:00 July 3rd, 2026</i>
               </p>
               <p>Stake in vaults & Receive $xSX to qualify for Merkl rewards in USDT0</p>
               <p>
