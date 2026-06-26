@@ -333,7 +333,7 @@ export default function Stake() {
             <p>Stake</p>
             <p>Stake your $xSX in the unique Mining pools and unlock the whopping yield!</p>
           </div>
-          {/* <div className="announcement">
+          <div className="announcement">
             <div className="left">
               <img src="/assets/coins/merkl_coin.png" alt="" />
               <div className="right">
@@ -346,11 +346,16 @@ export default function Stake() {
                 </p>
               </div>
             </div>
-            <div className="right">
+            <div
+              className="right"
+              onClick={() => {
+                window.open("https://app.merkl.xyz/opportunities/2941478240852946989", "_blank");
+              }}
+            >
               <img src="/assets/gift.svg" alt="" />
               <span>View Campaign</span>
             </div>
-          </div> */}
+          </div>
           <div className="isnstruction-panle">
             <div className="step">
               <div>

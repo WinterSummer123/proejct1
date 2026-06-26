@@ -195,7 +195,7 @@ export default function Vault() {
             </div>
           </div>
         </div>
-        {/* <div className="announcement">
+        <div className="announcement">
           <div className="left">
             <img src="/assets/coins/merkl_coin.png" alt="" />
             <div className="right">
@@ -208,11 +208,16 @@ export default function Vault() {
               </p>
             </div>
           </div>
-          <div className="right">
+          <div
+            className="right"
+            onClick={() => {
+              window.open("https://app.merkl.xyz/opportunities/2941478240852946989", "_blank");
+            }}
+          >
             <img src="/assets/gift.svg" alt="" />
             <span>View Campaign</span>
           </div>
-        </div> */}
+        </div>
         <div className="data-overview">
           <div className="data-panel">
             <div className="panel-title">Top APY</div>
