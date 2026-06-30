@@ -84,12 +84,12 @@ export default function Stake() {
 
   let decimals = GLOBAL_CONFIG[currentChain].pointTokenInfo.decimals;
 
-  let viewWalletAmount = parseFloat(ethers.utils.formatUnits(walletAmount, decimals)),
+  let viewWalletAmount = ethers.utils.formatUnits(walletAmount, decimals),
     viewDepositAmount = pool.youDepositedAmount,
     viewEarnedAmount = pool.unclaimedYieldAmount,
-    viewApproveAmount = parseFloat(ethers.utils.formatUnits(approveAmount, decimals));
+    viewApproveAmount = ethers.utils.formatUnits(approveAmount, decimals);
 
-  let showApprove = depositedInputValue !== "" && parseFloat(depositedInputValue) > viewApproveAmount;
+  let showApprove = depositedInputValue !== "" && parseFloat(depositedInputValue) > parseFloat(viewApproveAmount);
 
   useEffect(() => {
     loadUserInfo(currentAccount);
@@ -422,8 +422,16 @@ export default function Stake() {
                     <img src={GLOBAL_CONFIG[currentChain].pointTokenInfo.logo} alt="" />
                     <span>
                       {isDeposit
-                        ? ToolUtil.formatNumber(viewWalletAmount, 4)
-                        : ToolUtil.formatNumber(viewDepositAmount, 4)}
+                        ? parseFloat(viewWalletAmount) < 0.0001
+                          ? parseFloat(viewWalletAmount) === 0
+                            ? "0"
+                            : "<0.0001"
+                          : ToolUtil.formatNumber(viewWalletAmount, 4)
+                        : parseFloat(viewDepositAmount) < 0.0001
+                          ? parseFloat(viewDepositAmount) === 0
+                            ? "0"
+                            : "<0.0001"
+                          : ToolUtil.formatNumber(viewDepositAmount, 4)}
                     </span>
                   </div>
                 </div>
