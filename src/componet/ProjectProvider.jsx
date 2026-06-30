@@ -34,7 +34,7 @@ export default function ProejctProvider({ children }) {
     refresh();
     intervalRef.current = setInterval(() => {
       refresh();
-    }, 300000);
+    }, 30000);
 
     return () => {
       clearInterval(intervalRef.current);
