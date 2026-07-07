@@ -159,7 +159,7 @@ export default function Vault() {
     return () => {
       clearInterval(interRef.current);
     };
-  }, [currentAccount]);
+  }, [currentAccount, currentChain]);
 
   function handleSortClick(newSortType) {
     if (newSortType !== sortType) {

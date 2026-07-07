@@ -101,7 +101,7 @@ export default function Stake() {
     return () => {
       clearInterval(interRef.current);
     };
-  }, [currentAccount]);
+  }, [currentAccount, currentChain]);
 
   async function loadUserInfo(currentAccount) {
     if (ToolUtil.isAccountBlank(currentAccount)) {
