@@ -242,7 +242,7 @@ export default function Operation() {
     let inputAmount = ethers.utils.parseUnits(depositedInputValue.toString(), pool.decimals);
 
     if (inputAmount.gt(walletAmount)) {
-      setDepositedInputValue(viewWalletAmount.toString());
+      setDepositedInputValue(ethers.utils.formatUnits(walletAmount, pool.decimals));
       inputAmount = walletAmount;
     }
 
@@ -272,7 +272,7 @@ export default function Operation() {
     let amount = ethers.utils.parseUnits(withdrawInputValue.toString(), pool.decimals);
 
     if (amount.gt(depositAmount)) {
-      setWithdrawInputValue(viewDepositAmount.toString());
+      setWithdrawInputValue(ethers.utils.formatUnits(depositAmount, pool.decimals));
       amount = depositAmount;
     }
 
@@ -354,10 +354,10 @@ export default function Operation() {
 
   function handleMaxClick() {
     if (isDeposit) {
-      let value = ToolUtil.trimZero(viewWalletAmount);
+      let value = ethers.utils.formatUnits(walletAmount, pool.decimals);
       setDepositedInputValue(value);
     } else {
-      let value = ToolUtil.trimZero(viewDepositAmount);
+      let value = ethers.utils.formatUnits(depositAmount, pool.decimals);
       setWithdrawInputValue(value);
     }
   }
@@ -552,8 +552,12 @@ export default function Operation() {
                   <img src={pool.logo} alt="" />
                   <span>
                     {isDeposit
-                      ? ToolUtil.formatNumber(viewWalletAmount, 4)
-                      : ToolUtil.formatNumber(viewDepositAmount, 4)}
+                      ? ToolUtil.formatNumber(viewWalletAmount, 8)
+                      : viewDepositAmount === 0
+                        ? "0"
+                        : viewDepositAmount < 0.0001
+                          ? "<0.0001"
+                          : ToolUtil.formatNumber(viewDepositAmount, 4)}
                   </span>
                 </div>
               </div>
