@@ -408,11 +408,11 @@ export default function Operation() {
                 <div className="data-wrapper">
                   <div>
                     <span>Treasury</span>
-                    <span>{ToolUtil.formatPercentage(0)}</span>
+                    <span>{ToolUtil.formatPercentage(pool.reinvestmentApr)}</span>
                   </div>
                   <div>
                     <span>Strategy</span>
-                    <span>{ToolUtil.formatPercentage(pool.poolApr + pool.reinvestmentApr)}</span>
+                    <span>{ToolUtil.formatPercentage(pool.poolApr)}</span>
                   </div>
                   <div>
                     <span>Boost</span>
