@@ -230,6 +230,7 @@ export default function Operation() {
   }
 
   async function handleDeposit() {
+    debugger;
     let ret = await ContractUtil.detectChain(provider, currentChain);
     if (!ret.status) {
       tipRef.current.tip(ret.message);
@@ -455,12 +456,23 @@ export default function Operation() {
               <div className={introductionIndex === 0 ? "data-wrapper active" : "data-wrapper"}>
                 <div className="data-row">
                   <p>Description</p>
-                  <div>
-                    This vault activates SpringX’s Auto-Liquidity Platform (ALP) mechanism to optimize earning
-                    opportunities on {currentChain === "plasma" ? "Plasma" : "Monad"}, such as incentives from Aave.
-                    Yields with minimum risk exposure are systematically aggregated, resilient to price fluctuation and
-                    other interfering factors.
-                  </div>
+                  {currentChain === "monad" && pool?.id === 200 ? (
+                    <div>
+                      SpringX’s USDC Vault leverages the Auto-Liquidity Platform (ALP) to automatically aggregate and
+                      optimize yield opportunities across the Monad ecosystem. The vault deploys capital into curated
+                      low-risk strategies and delivers competitive returns while remaining resilient to price
+                      fluctuations and market volatility. Next to the Aave large-scale asset deployment and grounded in
+                      SpringX’s yield layer, this vault transforms USDC into a high-efficiency earning position on
+                      Monad.
+                    </div>
+                  ) : (
+                    <div>
+                      This vault activates SpringX’s Auto-Liquidity Platform (ALP) mechanism to optimize earning
+                      opportunities on {currentChain === "plasma" ? "Plasma" : "Monad"}, such as incentives from Aave.
+                      Yields with minimum risk exposure are systematically aggregated, resilient to price fluctuation
+                      and other interfering factors.
+                    </div>
+                  )}
                 </div>
                 <div className="data-row">
                   <p>APY</p>

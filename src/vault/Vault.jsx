@@ -344,6 +344,7 @@ export default function Vault() {
                   </div>
                   <div className="item-platform" data-name="Market">
                     <img src={pool.platformImg} alt="" />
+                    {pool.platformImg2 && <img src={pool.platformImg2} />}
                     <span>{pool.platform}</span>
                   </div>
                   <div className="item-tvl" data-name="TVL">

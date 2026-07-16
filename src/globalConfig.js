@@ -327,6 +327,7 @@ let MONAD_POOL_LIST_INFO = [
     coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/usd-coin/ohlc?vs_currency=usd&days=7",
     platform: "Euler",
     platformImg: "/assets/platform/euler.svg",
+    platformImg2: "/assets/platform/aave.png",
     riskLevel: 1,
     isLp: false,
     logo: "/assets/coins/usdc.svg",

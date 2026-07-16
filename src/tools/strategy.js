@@ -21,7 +21,7 @@ const strategyMap = {
   },
   200: {
     strategyInfo:
-      "The vault supplies users’ USDC to Euler to accrue interest. In addition to supply yield, it converts reward tokens into USDC and compounds them back into the position. All transaction costs associated with these operations are shared across the vault’s participants.",
+      "The vault supplies users’ USDC to Euler markets as the primary source of yield and optimizes the yield options driven by the Aave momentum. During the process, the reward tokens are auto-converted to USDC and compounded and reaggregated back into the position. All transaction costs associated with these operations are shared across the vault’s participants.",
   },
   201: {
     strategyInfo:
