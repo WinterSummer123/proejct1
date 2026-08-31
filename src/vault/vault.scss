@@ -237,6 +237,9 @@
           margin-top: 0rem;
         }
         .pool-item {
+          &[data-key="activity"] {
+            border: 2px solid rgb(135, 135, 113);
+          }
           min-height: 100px;
           padding: 40px 20px;
           margin-bottom: 20px;
@@ -329,7 +332,8 @@
                 top: 120%;
                 transform: translateX(-50%);
                 padding: 10px;
-                width: 200px;
+                min-width: 200px;
+                z-index: 99000;
                 border-radius: 8px;
                 border: 1px solid rgba(108, 255, 208, 0.16);
                 background: #03130e;
@@ -342,6 +346,22 @@
                   &:last-of-type {
                     margin-bottom: 0px;
                     color: rgba(108, 255, 208, 1);
+                  }
+                }
+                .merkl-tip {
+                  margin-bottom: 20px;
+                  width: 320px;
+                  display: block;
+                  p:first-of-type {
+                    font-size: 20px;
+                  }
+                  p {
+                    margin-bottom: 10px;
+                    font-size: 16px;
+                    line-height: 26px;
+                    a {
+                      color: rgba(108, 255, 208, 0.3);
+                    }
                   }
                 }
               }

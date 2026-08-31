@@ -19,6 +19,7 @@ const COINGECKO_IDS_TO_TOKEN_NAME = {
 export default class ValueUtil {
   static async getPreparatoryInfo() {
     let info = await this.refreshPreparatory();
+    console.log("info,", info);
 
     if (info !== undefined) {
       ToolUtil.save("asdfaewfa", JSON.stringify(info));

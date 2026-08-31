@@ -320,6 +320,7 @@ export default function Vault() {
                 <div
                   key={pool.id}
                   className="pool-item"
+                  data-key={pool.id === 200 || pool.id === 204 ? "activity" : ""}
                   onClick={() => {
                     nav(`/Vault/${pool.farmAddress}/${pool.address}`);
                   }}
@@ -370,7 +371,7 @@ export default function Vault() {
                         <img src={tipIcon} alt="" />
                       </div>
                       <div className="tip-panel">
-                        <div>
+                        <div className="first">
                           <span>Strategy</span>
                           <span>{ToolUtil.formatPercentage(pool.poolApr + pool.reinvestmentApr)}</span>
                         </div>
@@ -378,6 +379,7 @@ export default function Vault() {
                           <span>Boost (in $xSX)</span>
                           <span>{ToolUtil.formatPercentage(pool.boostApr)}</span>
                         </div>
+
                         <div>
                           <span>Total Reward APY</span>
                           <span>{ToolUtil.formatPercentage(pool.totalApr)}</span>

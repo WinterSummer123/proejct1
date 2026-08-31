@@ -6,7 +6,7 @@ export const DISCORD_LINK = "https://discord.gg/springxfinance";
 export const TWITTER_LINK = "https://x.com/SpringX_Finance";
 export const DOCS_LINK = "https://github.com/TheOfficialSpringX/Whitepaper/blob/main/SpringX%20Whitepaper.pdf";
 
-let PROJECT_INFO = {
+let PLASMA_PROJECT_INFO = {
   chainId: "0x2611",
   chainName: "Plasma Mainnet",
   nativeCurrency: {
@@ -30,7 +30,7 @@ let PROJECT_INFO = {
   stakedAddress: "0x77e1360Ad6D96D01a62396659BBe8748503EF4af",
 };
 
-let POOL_LIST_INFO = [
+let PLASMA_POOL_LIST_INFO = [
   {
     id: 100,
     pid: 0,
@@ -45,7 +45,7 @@ let POOL_LIST_INFO = [
     logo: "/assets/coins/usdt0.svg",
     properties: [{ style: {}, text: "09 April 2026" }],
     address: "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
-    farmAddress: PROJECT_INFO.farmAddress,
+    farmAddress: PLASMA_PROJECT_INFO.farmAddress,
     decimals: 6,
     rewardTokenInfos: [
       {
@@ -56,8 +56,8 @@ let POOL_LIST_INFO = [
         price: 1,
       },
       {
-        tokenName: PROJECT_INFO.pointTokenInfo.tokenName,
-        tokenAddress: PROJECT_INFO.pointTokenInfo.address,
+        tokenName: PLASMA_PROJECT_INFO.pointTokenInfo.tokenName,
+        tokenAddress: PLASMA_PROJECT_INFO.pointTokenInfo.address,
         tokenDecimals: 18,
         img: "",
         price: 0,
@@ -66,7 +66,7 @@ let POOL_LIST_INFO = [
     price: 1,
     tvl: 0,
     tvlAmount: 0,
-    poolApr: 8.17,
+    poolApr: 5.33,
     reinvestmentApr: 0,
     boostApr: 20,
     youDeposited: 0,
@@ -86,7 +86,7 @@ let POOL_LIST_INFO = [
     logo: "/assets/coins/usde.svg",
     properties: [{ style: {}, text: "09 April 2026" }],
     address: "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
-    farmAddress: PROJECT_INFO.farmAddress,
+    farmAddress: PLASMA_PROJECT_INFO.farmAddress,
     decimals: 18,
     rewardTokenInfos: [
       {
@@ -97,8 +97,8 @@ let POOL_LIST_INFO = [
         price: 1,
       },
       {
-        tokenName: PROJECT_INFO.pointTokenInfo.tokenName,
-        tokenAddress: PROJECT_INFO.pointTokenInfo.address,
+        tokenName: PLASMA_PROJECT_INFO.pointTokenInfo.tokenName,
+        tokenAddress: PLASMA_PROJECT_INFO.pointTokenInfo.address,
         tokenDecimals: 18,
         img: "",
         price: 0,
@@ -127,7 +127,7 @@ let POOL_LIST_INFO = [
     logo: "/assets/coins/usdai.png",
     properties: [{ style: {}, text: "09 April 2026" }],
     address: "0x0A1a1A107E45b7Ced86833863f482BC5f4ed82EF",
-    farmAddress: PROJECT_INFO.farmAddress,
+    farmAddress: PLASMA_PROJECT_INFO.farmAddress,
     decimals: 18,
     rewardTokenInfos: [
       {
@@ -138,8 +138,8 @@ let POOL_LIST_INFO = [
         price: 1,
       },
       {
-        tokenName: PROJECT_INFO.pointTokenInfo.tokenName,
-        tokenAddress: PROJECT_INFO.pointTokenInfo.address,
+        tokenName: PLASMA_PROJECT_INFO.pointTokenInfo.tokenName,
+        tokenAddress: PLASMA_PROJECT_INFO.pointTokenInfo.address,
         tokenDecimals: 18,
         img: "",
         price: 0,
@@ -168,7 +168,7 @@ let POOL_LIST_INFO = [
     logo: "/assets/coins/weth.svg",
     properties: [{ style: {}, text: "09 April 2026" }],
     address: "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",
-    farmAddress: PROJECT_INFO.farmAddress,
+    farmAddress: PLASMA_PROJECT_INFO.farmAddress,
     decimals: 18,
     rewardTokenInfos: [
       {
@@ -179,8 +179,8 @@ let POOL_LIST_INFO = [
         price: 0,
       },
       {
-        tokenName: PROJECT_INFO.pointTokenInfo.tokenName,
-        tokenAddress: PROJECT_INFO.pointTokenInfo.address,
+        tokenName: PLASMA_PROJECT_INFO.pointTokenInfo.tokenName,
+        tokenAddress: PLASMA_PROJECT_INFO.pointTokenInfo.address,
         tokenDecimals: 18,
         img: "",
         price: 0,
@@ -197,14 +197,14 @@ let POOL_LIST_INFO = [
   },
 ];
 
-let STAKED_LIST_INFO = [
+let PLASMA_STAKED_LIST_INFO = [
   {
     id: 900,
     pid: 0,
     tokenName: "USDT0",
     logo: "/assets/coins/usdt0.svg",
     address: "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
-    farmAddress: PROJECT_INFO.stakedAddress,
+    farmAddress: PLASMA_PROJECT_INFO.stakedAddress,
     decimals: 6,
     rewardTokenInfos: [
       {
@@ -228,7 +228,7 @@ let STAKED_LIST_INFO = [
     tokenName: "USDe",
     logo: "/assets/coins/usde.svg",
     address: "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
-    farmAddress: PROJECT_INFO.stakedAddress,
+    farmAddress: PLASMA_PROJECT_INFO.stakedAddress,
     decimals: 18,
     rewardTokenInfos: [
       {
@@ -252,7 +252,7 @@ let STAKED_LIST_INFO = [
     tokenName: "USDai",
     logo: "/assets/coins/usdai.png",
     address: "0x0A1a1A107E45b7Ced86833863f482BC5f4ed82EF",
-    farmAddress: PROJECT_INFO.stakedAddress,
+    farmAddress: PLASMA_PROJECT_INFO.stakedAddress,
     decimals: 18,
     rewardTokenInfos: [
       {
@@ -276,7 +276,7 @@ let STAKED_LIST_INFO = [
     tokenName: "WETH",
     logo: "/assets/coins/weth.svg",
     address: "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",
-    farmAddress: PROJECT_INFO.stakedAddress,
+    farmAddress: PLASMA_PROJECT_INFO.stakedAddress,
     decimals: 18,
     rewardTokenInfos: [
       {
@@ -296,10 +296,348 @@ let STAKED_LIST_INFO = [
   },
 ];
 
+let MONAD_PROJECT_INFO = {
+  chainId: "0x8f",
+  chainName: "Monad",
+  nativeCurrency: {
+    name: "MON",
+    symbol: "MON",
+    decimals: 18,
+  },
+  chainGasTokenAddress: "0x0000000000000000000000000000000000000000",
+  rpcList: ["https://rpc.monad.xyz"],
+  projectTokenKey: "",
+  pointTokenInfo: {
+    address: "0x466aD8f9A43494E62eAEc9394dF0ab5fE7D66A98",
+    tokenName: "$xSX",
+    logo: "/assets/coins/point.svg",
+    decimals: 18,
+  },
+  farmAddress: "0xafF15Ca201C08F05f65d4d0A9d9C368C8356f796",
+  stakedAddress: "0xf28Ffa77c8f790469305F50E4f5008D8a347861f",
+};
+
+let MONAD_POOL_LIST_INFO = [
+  {
+    id: 200,
+    pid: 0,
+    strategyInfo: strategyMap["200"].strategyInfo,
+    tokenName: "USDC",
+    coingeckoKey: "usd-coin",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/usd-coin/ohlc?vs_currency=usd&days=7",
+    platform: "Euler",
+    platformImg: "/assets/platform/euler.svg",
+    platformImg2: "/assets/platform/aave.png",
+    riskLevel: 1,
+    isLp: false,
+    logo: "/assets/coins/usdc.svg",
+    properties: [{ style: {}, text: "09 Thu 2026" }],
+    address: "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+    farmAddress: MONAD_PROJECT_INFO.farmAddress,
+    decimals: 6,
+    rewardTokenInfos: [
+      {
+        tokenName: "usdc",
+        tokenAddress: "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+        tokenDecimals: 6,
+        img: "/assets/coins/usdc.svg",
+        price: 1,
+      },
+      {
+        tokenName: MONAD_PROJECT_INFO.pointTokenInfo.tokenName,
+        tokenAddress: MONAD_PROJECT_INFO.pointTokenInfo.address,
+        tokenDecimals: 18,
+        img: "",
+        price: 0,
+      },
+    ],
+    price: 1,
+    tvl: 0,
+    tvlAmount: 0,
+    poolApr: 15.35,
+    reinvestmentApr: 5,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 204,
+    pid: 4,
+    strategyInfo: strategyMap["204"].strategyInfo,
+    tokenName: "AUSD",
+    coingeckoKey: "agora-dollar",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/agora-dollar/ohlc?vs_currency=usd&days=7",
+    platform: "Euler",
+    platformImg: "/assets/platform/euler.svg",
+    riskLevel: 1,
+    isLp: false,
+    logo: "/assets/coins/ausd.png",
+    properties: [{ style: {}, text: "09 Thu 2026" }],
+    address: "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+    farmAddress: MONAD_PROJECT_INFO.farmAddress,
+    decimals: 6,
+    rewardTokenInfos: [
+      {
+        tokenName: "AUSD",
+        tokenAddress: "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+        tokenDecimals: 6,
+        img: "/assets/token/ausd.png",
+        price: 0,
+      },
+      {
+        tokenName: MONAD_PROJECT_INFO.pointTokenInfo.tokenName,
+        tokenAddress: MONAD_PROJECT_INFO.pointTokenInfo.address,
+        tokenDecimals: 18,
+        img: "",
+        price: 0,
+      },
+    ],
+    price: 0,
+    tvl: 0,
+    tvlAmount: 0,
+    poolApr: 11.6,
+    reinvestmentApr: 0,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 201,
+    pid: 1,
+    strategyInfo: strategyMap["201"].strategyInfo,
+    tokenName: "USDT0",
+    coingeckoKey: "usdt0",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/usdt0/ohlc?vs_currency=usd&days=7",
+    platform: "Neverland",
+    platformImg: "/assets/platform/neverland.webp",
+    riskLevel: 1,
+    isLp: false,
+    logo: "/assets/coins/usdt0.svg",
+    properties: [{ style: {}, text: "09 Thu 2026" }],
+    address: "0xe7cd86e13AC4309349F30B3435a9d337750fC82D",
+    farmAddress: MONAD_PROJECT_INFO.farmAddress,
+    decimals: 6,
+    rewardTokenInfos: [
+      {
+        tokenName: "USDT0",
+        tokenAddress: "0xe7cd86e13AC4309349F30B3435a9d337750fC82D",
+        tokenDecimals: 6,
+        img: "/assets/coins/usdt0.png",
+        price: 0,
+      },
+      {
+        tokenName: MONAD_PROJECT_INFO.pointTokenInfo.tokenName,
+        tokenAddress: MONAD_PROJECT_INFO.pointTokenInfo.address,
+        tokenDecimals: 18,
+        img: "",
+        price: 0,
+      },
+    ],
+    price: 0,
+    tvl: 0,
+    tvlAmount: 0,
+    poolApr: 5.26,
+    reinvestmentApr: 0,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 202,
+    pid: 2,
+    strategyInfo: strategyMap["202"].strategyInfo,
+    tokenName: "WMON",
+    coingeckoKey: "wrapped-monad",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/wrapped-monad/ohlc?vs_currency=usd&days=7",
+    platform: "Morpho Blue",
+    platformImg: "/assets/platform/morpho.webp",
+    riskLevel: 1,
+    isLp: false,
+    logo: "/assets/coins/monad.png",
+    properties: [{ style: {}, text: "09 Thu 2026" }],
+    address: "0x3bd359C1119dA7Da1D913D1C4D2B7c461115433A",
+    farmAddress: MONAD_PROJECT_INFO.farmAddress,
+    decimals: 18,
+    rewardTokenInfos: [
+      {
+        tokenName: "WMON",
+        tokenAddress: "0x3bd359C1119dA7Da1D913D1C4D2B7c461115433A",
+        tokenDecimals: 18,
+        img: "/assets/token/monad.svg",
+        price: 1,
+      },
+      {
+        tokenName: MONAD_PROJECT_INFO.pointTokenInfo.tokenName,
+        tokenAddress: MONAD_PROJECT_INFO.pointTokenInfo.address,
+        tokenDecimals: 18,
+        img: "",
+        price: 0,
+      },
+    ],
+    price: 0.2,
+    tvl: 0,
+    tvlAmount: 0,
+    poolApr: 8.64,
+    reinvestmentApr: 0,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 203,
+    pid: 3,
+    strategyInfo: strategyMap["203"].strategyInfo,
+    tokenName: "WETH",
+    coingeckoKey: "stargate-bridged-weth",
+    coingeckoDataLlink: "https://api.coingecko.com/api/v3/coins/stargate-bridged-weth/ohlc?vs_currency=usd&days=7",
+    platform: "Euler",
+    platformImg: "/assets/platform/euler.svg",
+    riskLevel: 1,
+    isLp: false,
+    logo: "/assets/coins/weth.svg",
+    properties: [{ style: {}, text: "09 Jun 2026" }],
+    address: "0xEE8c0E9f1BFFb4Eb878d8f15f368A02a35481242",
+    farmAddress: MONAD_PROJECT_INFO.farmAddress,
+    decimals: 18,
+    rewardTokenInfos: [
+      {
+        tokenName: "WETH",
+        tokenAddress: "0xEE8c0E9f1BFFb4Eb878d8f15f368A02a35481242",
+        tokenDecimals: 18,
+        img: "/assets/token/weth.svg",
+        price: 1,
+      },
+      {
+        tokenName: MONAD_PROJECT_INFO.pointTokenInfo.tokenName,
+        tokenAddress: MONAD_PROJECT_INFO.pointTokenInfo.address,
+        tokenDecimals: 18,
+        img: "",
+        price: 0,
+      },
+    ],
+    price: 1,
+    tvl: 0,
+    tvlAmount: 0,
+    poolApr: 6.92,
+    reinvestmentApr: 0,
+    boostApr: 20,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+];
+
+let MONAD_STAKED_LIST_INFO = [
+  {
+    id: 801,
+    pid: 1,
+    tokenName: "AUSD",
+    logo: "/assets/coins/ausd.png",
+    address: "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+    farmAddress: MONAD_PROJECT_INFO.stakedAddress,
+    decimals: 6,
+    rewardTokenInfos: [
+      {
+        tokenName: "AUSD",
+        tokenAddress: "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+        tokenDecimals: 6,
+        img: "/assets/coins/ausd.png",
+        price: 1,
+      },
+    ],
+    dailyEmission: 5,
+    price: 1,
+    apy: 0,
+    tvl: 0,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 802,
+    pid: 2,
+    tokenName: "USDC",
+    logo: "/assets/coins/usdc.svg",
+    address: "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+    farmAddress: MONAD_PROJECT_INFO.stakedAddress,
+    decimals: 6,
+    rewardTokenInfos: [
+      {
+        tokenName: "USDC",
+        tokenAddress: "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+        tokenDecimals: 6,
+        img: "/assets/coins/usdc.svg",
+        price: 1,
+      },
+    ],
+    dailyEmission: 5,
+    price: 1,
+    apy: 0,
+    tvl: 0,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 803,
+    pid: 3,
+    tokenName: "USDT0",
+    logo: "/assets/coins/usdt0.svg",
+    address: "0xe7cd86e13AC4309349F30B3435a9d337750fC82D",
+    farmAddress: MONAD_PROJECT_INFO.stakedAddress,
+    decimals: 6,
+    rewardTokenInfos: [
+      {
+        tokenName: "USDT0",
+        tokenAddress: "0xe7cd86e13AC4309349F30B3435a9d337750fC82D",
+        tokenDecimals: 6,
+        img: "/assets/coins/usdt0.svg",
+        price: 1,
+      },
+    ],
+    dailyEmission: 5,
+    price: 1,
+    apy: 0,
+    tvl: 0,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+  {
+    id: 80,
+    pid: 0,
+    tokenName: "WETH",
+    logo: "/assets/coins/weth.svg",
+    address: "0xEE8c0E9f1BFFb4Eb878d8f15f368A02a35481242",
+    farmAddress: MONAD_PROJECT_INFO.stakedAddress,
+    decimals: 18,
+    rewardTokenInfos: [
+      {
+        tokenName: "WETH",
+        tokenAddress: "0xEE8c0E9f1BFFb4Eb878d8f15f368A02a35481242",
+        tokenDecimals: 18,
+        img: "/assets/coins/weth.png",
+        price: 0,
+      },
+    ],
+    dailyEmission: 5,
+    price: 1,
+    apy: 0,
+    tvl: 0,
+    youDeposited: 0,
+    unclaimedYield: 0,
+  },
+];
+
 const GLOBAL_CONFIG = {
-  ...PROJECT_INFO,
-  poolList: POOL_LIST_INFO,
-  stakedList: STAKED_LIST_INFO,
+  plasma: {
+    ...PLASMA_PROJECT_INFO,
+    poolList: PLASMA_POOL_LIST_INFO,
+    stakedList: PLASMA_STAKED_LIST_INFO,
+  },
+  monad: {
+    ...MONAD_PROJECT_INFO,
+    poolList: MONAD_POOL_LIST_INFO,
+    stakedList: MONAD_STAKED_LIST_INFO,
+  },
 };
 
 export default GLOBAL_CONFIG;
+
+export const DEFAULT_CHAIN = "monad";

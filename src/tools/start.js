@@ -91,7 +91,7 @@ export default class Starter {
             tvlAmount === 0 ? ((40 * 365) / farmTotalTvl) * 100 : ((40 * 365) / (farmTotalTvl + tvlAmount * 20)) * 100;
         } else {
           apy =
-            tvlAmount === 0 ? ((20 * 365) / farmTotalTvl) * 100 : ((20 * 365) / (farmTotalTvl + tvlAmount * 20)) * 100;
+            tvlAmount === 0 ? ((60 * 365) / farmTotalTvl) * 100 : ((60 * 365) / (farmTotalTvl + tvlAmount * 60)) * 100;
         }
 
         pool.apy = apy;
