@@ -320,7 +320,6 @@ export default function Vault() {
                 <div
                   key={pool.id}
                   className="pool-item"
-                  data-key={pool.id === 200 || pool.id === 204 ? "activity" : ""}
                   onClick={() => {
                     nav(`/Vault/${pool.farmAddress}/${pool.address}`);
                   }}

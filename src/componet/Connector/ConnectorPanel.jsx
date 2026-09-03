@@ -1,50 +1,37 @@
-import React from "react";
 import "./connectorPanel.scss";
 import closeImg from "./close.svg";
-import coinbaseImg from "./coinbase.svg";
-import metamaskImg from "./metamask.svg";
 import walletImg from "./wallet.svg";
-import okxImg from "./okx.svg";
 import monadImg from "./monad.webp";
 import plasmaImg from "./plasma.webp";
 
 import { useConnectorContext } from "./useProviderContext";
+import { useWalletConnector } from "./useWalletContext";
 
 export default function ConnectorPanel(props) {
   const { closeCallback } = props;
-  const { metamaskConnect, conibaseConnect, browserConnect, okxConnect } = useConnectorContext();
-
-  async function onMetamaskClick() {
-    let ret = await metamaskConnect();
-    if (ret) {
-      closeCallback();
-    }
-  }
-
-  async function onCoinbaseClick() {
-    let ret = await conibaseConnect();
-    if (ret) {
-      closeCallback();
-    }
-  }
-
-  async function onOkxWalletClick() {
-    let ret = await okxConnect();
-    if (ret) {
-      closeCallback();
-    }
-  }
-
-  async function onBrowserWalletClick() {
-    let ret = await browserConnect();
-    if (ret) {
-      closeCallback();
-    }
-  }
+  let wallets = useWalletConnector();
+  const { walletConnect } = useConnectorContext();
 
   function handleClose(e) {
     e.stopPropagation();
     closeCallback();
+  }
+
+  async function handleWalletItemClick(provider) {
+    if (!provider) {
+      return;
+    }
+
+    try {
+      let accounts = await provider.request({
+        method: "eth_requestAccounts",
+        params: [],
+      });
+      walletConnect(provider, accounts[0]);
+      closeCallback();
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   return (
@@ -55,23 +42,32 @@ export default function ConnectorPanel(props) {
           <img src={closeImg} alt="" onClick={handleClose} />
         </div>
         <div className="content">
-          <div className="wallet" onClick={onBrowserWalletClick}>
+          {wallets.map(({ info, provider }) => {
+            return (
+              <div
+                key={info.uuid}
+                className="wallet"
+                onClick={() => {
+                  handleWalletItemClick(provider);
+                }}
+              >
+                <div className="img">
+                  <img src={info.icon} alt="" />
+                </div>
+                <span>{info.name}</span>
+              </div>
+            );
+          })}
+          <div
+            className="wallet"
+            onClick={() => {
+              handleWalletItemClick(window.ethereum);
+            }}
+          >
             <div className="img">
               <img src={walletImg} alt="" />
             </div>
-            <span>Browser Wallet</span>
-          </div>
-          <div className="wallet" onClick={onMetamaskClick}>
-            <img src={metamaskImg} alt="" />
-            <span>Metamask Wallet</span>
-          </div>
-          <div className="wallet" onClick={onCoinbaseClick}>
-            <img src={coinbaseImg} alt="" />
-            <span>Coinbase Wallet</span>
-          </div>
-          <div className="wallet" onClick={onOkxWalletClick}>
-            <img src={okxImg} alt="" />
-            <span>OKX Wallet</span>
+            <span>Injected</span>
           </div>
         </div>
       </div>

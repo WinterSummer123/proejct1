@@ -373,13 +373,13 @@ let MONAD_POOL_LIST_INFO = [
     isLp: false,
     logo: "/assets/coins/ausd.png",
     properties: [{ style: {}, text: "09 Thu 2026" }],
-    address: "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+    address: "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
     farmAddress: MONAD_PROJECT_INFO.farmAddress,
     decimals: 6,
     rewardTokenInfos: [
       {
         tokenName: "AUSD",
-        tokenAddress: "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+        tokenAddress: "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
         tokenDecimals: 6,
         img: "/assets/token/ausd.png",
         price: 0,
